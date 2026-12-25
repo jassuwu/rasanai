@@ -1,0 +1,146 @@
+{
+ "right": {
+  "steel": {
+   "cup": 0.5,
+   "wrist": 6,
+   "thumb": {
+    "out": 50.2,
+    "drop": 76.35,
+    "roll": 86.1,
+    "mcp": 0,
+    "ip": 31.08
+   },
+   "index": {
+    "mcp": 36.56,
+    "pip": 22,
+    "dip": 26.64,
+    "spread": 3
+   },
+   "middle": {
+    "mcp": 46.31,
+    "pip": 22,
+    "dip": 31.8,
+    "spread": 0
+   },
+   "ring": {
+    "mcp": 39,
+    "pip": 24.75,
+    "dip": 32.66,
+    "spread": -2
+   },
+   "pinky": {
+    "mcp": 15.84,
+    "pip": 35.75,
+    "dip": 21.48,
+    "spread": -4
+   }
+  },
+  "glass": {
+   "cup": 0.5,
+   "wrist": 6,
+   "thumb": {
+    "out": -2.9,
+    "drop": 14.27,
+    "roll": 80.42,
+    "mcp": 50,
+    "ip": 64.6
+   },
+   "index": {
+    "mcp": 36.56,
+    "pip": 17.88,
+    "dip": 43.83,
+    "spread": 3
+   },
+   "middle": {
+    "mcp": 46.31,
+    "pip": 20.63,
+    "dip": 54.14,
+    "spread": 0
+   },
+   "ring": {
+    "mcp": 37.78,
+    "pip": 30.25,
+    "dip": 48.13,
+    "spread": -2
+   },
+   "pinky": {
+    "mcp": 17.06,
+    "pip": 28.88,
+    "dip": 41.25,
+    "spread": -4
+   }
+  }
+ },
+ "left": {
+  "steel": {
+   "cup": 0.5,
+   "wrist": 6,
+   "thumb": {
+    "out": 50.2,
+    "drop": 76.35,
+    "roll": 86.1,
+    "mcp": 0,
+    "ip": 31.08
+   },
+   "index": {
+    "mcp": 36.56,
+    "pip": 22,
+    "dip": 26.64,
+    "spread": 3
+   },
+   "middle": {
+    "mcp": 46.31,
+    "pip": 22,
+    "dip": 31.8,
+    "spread": 0
+   },
+   "ring": {
+    "mcp": 39,
+    "pip": 24.75,
+    "dip": 32.66,
+    "spread": -2
+   },
+   "pinky": {
+    "mcp": 15.84,
+    "pip": 35.75,
+    "dip": 21.48,
+    "spread": -4
+   }
+  },
+  "glass": {
+   "cup": 0.5,
+   "wrist": 6,
+   "thumb": {
+    "out": -2.9,
+    "drop": 14.27,
+    "roll": 80.42,
+    "mcp": 50,
+    "ip": 64.6
+   },
+   "index": {
+    "mcp": 36.56,
+    "pip": 17.88,
+    "dip": 43.83,
+    "spread": 3
+   },
+   "middle": {
+    "mcp": 46.31,
+    "pip": 20.63,
+    "dip": 54.14,
+    "spread": 0
+   },
+   "ring": {
+    "mcp": 37.78,
+    "pip": 30.25,
+    "dip": 48.13,
+    "spread": -2
+   },
+   "pinky": {
+    "mcp": 17.06,
+    "pip": 28.88,
+    "dip": 41.25,
+    "spread": -4
+   }
+  }
+ }
+}
