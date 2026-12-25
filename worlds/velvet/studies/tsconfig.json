@@ -1,0 +1,1 @@
+{ "extends": "../../../tsconfig.json", "compilerOptions": { "incremental": true, "noEmit": true, "tsBuildInfoFile": "../../../.shots/velvet/log/tsbuild" }, "include": ["../*.ts", "./*.ts"] }
