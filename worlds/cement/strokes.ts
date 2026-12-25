@@ -128,7 +128,7 @@ export function work(mark: Mark): number {
   for (const piece of mark.d) {
     const b = fromText(piece)
     if (isStamp(mark.t)) sum += 30 * new Set(b).size
-    else if (mark.t === TOOL.bird) sum += b.length / 4
+    else if (mark.t === TOOL.bird) sum += b.length
     else for (let i = 0; i + 2 < b.length; i += 3) {
       const far = Math.max(Math.abs(b[i] - 128), Math.abs(b[i + 1] - 128))
       if (far > 60) return Infinity
@@ -139,20 +139,22 @@ export function work(mark: Mark): number {
 }
 
 /**
- * What of a day's list goes into the slab: everything, until somebody has drawn some twenty metres or all together a
- * hundred. Counted, never timed, so that everybody gets the same slab.
+ * What of a day's list goes into the slab: everything, until there is more than can be played. Then whoever drew most
+ * gives way, not whoever came last. Counted, never timed, so that everybody gets the same slab.
  */
+const MOST = 60_000
 export function fair(list: readonly { from: string; value: unknown }[]): Mark[] {
-  const by = new Map<string, number>()
-  let all = 0
-  return list.flatMap(({ from, value }) => {
-    if (!sound(value)) return []
-    const w = work(value), his = (by.get(from) ?? 0) + w
-    if (his > 12_000 || all + w > 60_000) return []
-    by.set(from, his)
-    all += w
-    return [value]
-  })
+  const marks = list.flatMap(({ from, value }) => { const w = sound(value) ? work(value) : Infinity; return w < Infinity ? [{ from, value: value as Mark, w }] : [] })
+  const sums = new Map<string, number>()
+  for (const { from, w } of marks) sums.set(from, (sums.get(from) ?? 0) + w)
+  let room = MOST, left = sums.size, share = Infinity
+  for (const sum of [...sums.values()].sort((a, b) => a - b)) {
+    if (sum * left > room) { share = room / left; break }
+    room -= sum
+    left--
+  }
+  const had = new Map<string, number>()
+  return marks.flatMap(({ from, value, w }) => { const n = (had.get(from) ?? 0) + w; had.set(from, n); return n <= share ? [value] : [] })
 }
 
 /** Records a stroke while it is made. Rounds first and plays the rounded numbers, so now and later are the same. */

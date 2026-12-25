@@ -11,7 +11,7 @@ const WORLD = lab ? 'cement-lab' : 'cement'
 const alone = practice && !lab
 
 type Msg = { k: 'b'; i: number; t: number; m: number; x: number; y: number; a?: number } | { k: 'p'; i: number; n: number; d: string } | { k: 'e'; i: number; n: number }
-interface Theirs { p: Player; n: number; queue: number[]; ended: boolean; silent: number }
+interface Theirs { from: string; head: ConstructorParameters<typeof Player>[1]; p: Player | null; n: number; queue: number[]; ended: boolean; silent: number }
 interface Presence { p?: number[] | null; t?: number }
 
 /** Asks a worker for finished slabs, so that a year of writing never costs a frame. */
@@ -72,6 +72,8 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
   let tangled = false
   let quiet = 0
   let busy = false
+  /** Goes up with every stroke that ends. */
+  let turns = 0
 
   room?.on('msg', (m, from) => {
     const key = from + ':' + (m as any)?.i
@@ -79,10 +81,11 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
       const head = { t: m.t, m: m.m, x: m.x, y: m.y, a: m.a }
       if (!sound({ ...head, d: ['AAAA'] })) return
       // nobody writes with two hands
-      for (const [k, s] of theirs) if (k.startsWith(from + ':')) finish(k, s)
-      if (theirs.size > 60) { tangled = true; return }
+      let waiting = 0
+      for (const s of theirs.values()) if (s.from === from) { waiting++; if (!s.ended) s.ended = tangled = true }
+      if (waiting > 12 || theirs.size > 60) { tangled = true; return }
       if (mine || theirs.size) tangled = true
-      theirs.set(key, { p: new Player(slab, head, read.stamps), n: 0, queue: [], ended: false, silent: 0 })
+      theirs.set(key, { from, head, p: null, n: 0, queue: [], ended: false, silent: 0 })
     } else if (m?.k === 'p') {
       const s = theirs.get(key)
       if (!s) { tangled = true; return }
@@ -96,28 +99,34 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
       if (s) s.ended = true
     }
   })
-  room?.on('leave', (peer) => { for (const [k, s] of theirs) if (k.startsWith(peer.id + ':')) { s.ended = tangled = true } })
+  room?.on('leave', (peer) => { for (const s of theirs.values()) if (s.from === peer.id) s.ended = tangled = true })
   let was = false
   room?.on('online', (v) => { if (v && was) tangled = true; was ||= v })
-
-  function finish(key: string, s: Theirs) {
-    s.p.end()
-    theirs.delete(key)
-    quiet = 0
-  }
 
   /** What has arrived goes into the slab a little at a time, so that nobody else's hand can cost a frame. */
   function follow(dt: number) {
     const until = performance.now() + 3
+    const hands = new Set<string>()
     for (const [key, s] of theirs) {
-      const stamp = s.p.head.t === TOOL.palm || s.p.head.t === TOOL.leaf || s.p.head.t === TOOL.hand
+      if (hands.has(s.from)) continue
+      hands.add(s.from)
+      if (!s.p) {
+        // What the last stroke still owes is paid here a little at a time. Player would ask for all of it at once.
+        while (slab.settle(1)) if (performance.now() > until) return
+        s.p = new Player(slab, s.head, read.stamps)
+      }
+      const p = s.p, stamp = p.head.t === TOOL.palm || p.head.t === TOOL.leaf || p.head.t === TOOL.hand
       let moved = 0
-      while (s.queue.length && performance.now() < until) { s.p.feed(s.queue.splice(0, stamp ? 1 : 24)); moved += s.p.moved }
-      if (moved) on.heard(s.p.x, s.p.y, moved, s.p.head.t)
+      while (s.queue.length && performance.now() < until) { p.feed(s.queue.splice(0, stamp ? 1 : 24)); moved += p.moved }
+      if (moved) on.heard(p.x, p.y, moved, p.head.t)
       if (s.queue.length) continue
       s.silent += dt
       if (!s.ended && s.silent > 10) tangled = s.ended = true
-      if (s.ended) finish(key, s)
+      if (!s.ended) continue
+      p.end()
+      theirs.delete(key)
+      quiet = 0
+      turns++
     }
   }
 
@@ -133,7 +142,7 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
     get others() { return room?.peers.size ?? 0 },
     get writing() { return theirs.size },
     /** Whatever other people are holding in the concrete right now. */
-    hands(f: (key: string, tool: number, x: number, y: number, depth: number) => void) { for (const [k, s] of theirs) f(k, s.p.head.t, s.p.x, s.p.y, s.p.depth) },
+    hands(f: (key: string, tool: number, x: number, y: number, depth: number) => void) { for (const [k, s] of theirs) if (s.p) f(k, s.p.head.t, s.p.x, s.p.y, s.p.depth) },
     /** One sparrow every two hours for the whole street, or a busy day would be nothing but birds. */
     async birdMayCome(minute: number) { return alone || (await shelf.claim(`bird-${day}-${Math.floor(minute / 120)}`, 1)).won },
     begin(m: Mark) {
@@ -147,6 +156,7 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
       if (mine) room?.send({ k: 'e', i: mine.i, n: mine.n })
       mine = null
       quiet = 0
+      turns++
       if (!m.d.length) return
       if (alone) { const l = memory.get(day) ?? []; l.push(JSON.parse(JSON.stringify(m))); memory.set(day, l) } else shelf.append('d' + day, m)
     },
@@ -160,9 +170,10 @@ export function company(slab: Slab, day: number, read: Reader, on: { replaced(d:
       if (!tangled || quiet < 5 || busy) return
       busy = true
       tangled = false
+      const was = turns
       const d = await read.field(day, await marksOf(day))
       busy = false
-      if (quiet > 0) on.replaced(d); else tangled = true
+      if (quiet > 0 && turns === was) on.replaced(d); else tangled = true
     },
   }
 }
