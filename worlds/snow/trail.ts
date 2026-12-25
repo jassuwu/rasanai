@@ -21,8 +21,8 @@ export const HOLE = { x: POND.x - 2.2, z: POND.z - 1.4 }
 export const softness = (t: number, now: number) => clamp(1 - Math.exp(-Math.max(0, now - t) / (11 * HOUR)), 0, 0.92)
 
 const pack = (m: Mark, t0: number) => [Math.round(m.x * 100), Math.round(m.z * 100), Math.round((m.yaw * 180) / Math.PI), Math.round(m.depth * 1000), Math.round(m.b * (0.2 + m.c) * 100), Math.round((m.t - t0) / 100)]
-function unpack(p: number[], i: number, t0: number, now: number): Mark {
-  const depth = clamp(p[i + 3] / 1000, 0.01, 0.3), t = t0 + p[i + 5] * 100
+function unpack(p: number[], i: number, t0: number, now: number, last = now): Mark {
+  const depth = clamp(p[i + 3] / 1000, 0.01, 0.3), t = Math.min(last, t0 + p[i + 5] * 100)
   return mark({ kind: Kind.Step, x: p[i] / 100, z: p[i + 1] / 100, yaw: (p[i + 2] * Math.PI) / 180, depth, b: p[i + 4] < 0 ? -1 : 1, c: clamp(Math.abs(p[i + 4]) / 100 - 0.2, 0.1, 1.3), rim: 0.016 * clamp(depth / 0.12), t, soft: softness(t, now), seed: (Math.abs(p[i] * 7 + p[i + 1] * 13) % 600) / 10 })
 }
 const sane = (v: unknown, n: number): v is number[] => Array.isArray(v) && v.length > 0 && v.length <= 720 && v.length % n === 0 && v.every((x) => typeof x === 'number' && Number.isFinite(x) && Math.abs(x) < 1e7)
@@ -134,8 +134,8 @@ export function trail(o: { coat: number; add(m: Mark): void; angel(a: number[]):
       for (const e of got) {
         const v = e.value
         if (!v || typeof v !== 'object') continue
-        if (sane(v.s, 6) && typeof v.t === 'number') { who.add(e.from); const t0 = Math.min(v.t, now); for (let i = 0; i < v.s.length; i += 6) marks.push(unpack(v.s, i, t0, now)) }
-        else if (sane(v.a, 5) && v.a.length === 5) { angels.push({ a: v.a, t: e.at }); marks.push(...angelMarks(v.a, e.at, now)) }
+        if (sane(v.s, 6) && typeof v.t === 'number') { who.add(e.from); const t0 = Math.min(v.t, e.at); for (let i = 0; i < v.s.length; i += 6) marks.push(unpack(v.s, i, t0, now, e.at)) }
+        else if (sane(v.a, 5) && v.a.length === 5) angels.push({ a: v.a, t: e.at })
         else if (sane(v.d, 2)) marks.push(...strokes(v.d, v.r, e.at, now))
       }
       // A page may be cut short because it is heavy, so only an empty one is the last.
@@ -144,12 +144,26 @@ export function trail(o: { coat: number; add(m: Mark): void; angel(a: number[]):
     }
     // A few dozen boots in one place are a hole already, and everybody leaves by the same door. Newest first.
     const spot = new Map<string, number>(), fits: Mark[] = []
+    let all = 0
     for (const m of marks.sort((a, b) => b.t - a.t)) {
-      if (fits.length >= 30_000 || Math.abs(m.x) > 90 || Math.abs(m.z) > 90) continue
+      if (Math.abs(m.x) > 90 || Math.abs(m.z) > 90) continue
+      // A long or wide piece of a line lies over many others, so it counts for more.
       const line = m.kind !== Kind.Step, k = `${line}${Math.round(m.x * 2)},${Math.round(m.z * 2)}`, n = spot.get(k) ?? 0
-      if (n >= (line ? 600 : 40)) continue
-      spot.set(k, n + 1)
+      const w = line ? (1 + Math.floor(Math.hypot(m.a - m.x, m.b - m.z) / 0.1)) * (m.c > 0.03 ? 2 : 1) : 1
+      if (n + w > (line ? 600 : 40) || all + w > 30_000) continue
+      spot.set(k, n + w)
+      all += w
       fits.push(m)
+    }
+    // Of the angels in one place the last two can be seen.
+    const bed = new Map<string, number>()
+    let lain = 0
+    for (const g of angels.sort((a, b) => b.t - a.t)) {
+      const k = `${Math.round(g.a[0] / 100)},${Math.round(g.a[1] / 100)}`, n = bed.get(k) ?? 0
+      if (n > 1 || lain > 199 || Math.abs(g.a[0]) > 9000 || Math.abs(g.a[1]) > 9000) continue
+      bed.set(k, n + 1)
+      lain++
+      fits.push(...angelMarks(g.a, g.t, now))
     }
     const midnight = query.get('day') ? now - 9 * HOUR : Date.parse(day + 'T00:00:00Z')
     fits.push(...fox(day, midnight + 3.4 * HOUR, Math.max(now, midnight + 4 * HOUR)))
