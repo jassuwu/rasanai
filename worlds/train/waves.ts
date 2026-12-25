@@ -85,17 +85,19 @@ export function waves(test: boolean, me: () => string) {
   const all: Wave[] = []
   let newest = 0
   const mine = new Set<number>()
-  const by = new Map<string, number>()
+  const who = new WeakMap<Wave, string>()
   const take = (entries: Entry[]) => {
     for (const e of entries) {
       if (e.id <= newest) continue
       newest = e.id
       const w = read(e.value, e.id, mine.has(e.id) || e.from === me())
       if (!w) continue
-      // Three from anybody. A train full of one person is not a train full of people.
-      const n = (by.get(e.from) ?? 0) + 1
-      if (n > 3 && !w.mine) continue
-      by.set(e.from, n)
+      // The last three from anybody. A train full of one person is not a train full of people.
+      if (!w.mine) {
+        const his = all.filter((x) => who.get(x) === e.from)
+        if (his.length > 2) all.splice(all.indexOf(his[0]), 1)
+        who.set(w, e.from)
+      }
       all.push(w)
     }
     if (all.length > 240) all.splice(0, all.length - 240)
@@ -109,7 +111,7 @@ export function waves(test: boolean, me: () => string) {
         else {
           // Back through the list until there are enough, in case what is at its end is not worth much.
           const found: Entry[] = []
-          for (let pages = 0, good = 0, before: number | undefined; pages < 6 && good < 200; pages++) {
+          for (let pages = 0, good = 0, before: number | undefined; pages < 10 && good < 200; pages++) {
             const page = await shelf.list(LIST, { limit: 200, before })
             if (!page.length) break
             found.unshift(...page)

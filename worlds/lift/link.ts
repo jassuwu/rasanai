@@ -131,7 +131,7 @@ export function link(st: Stage, o: { who: string; bodies: readonly string[]; eno
     if (m.k === 'shut') return hurry(doc, clock)
     return false
   }
-  function publish() { if (doc) { doc.v = Math.max(doc.v + 1, Math.round(clock)); room?.set({ d: doc }) } }
+  function publish() { if (doc) { doc.v = Math.max(Math.floor(doc.v) + 1, Math.round(clock)); room?.set({ d: doc }) } }
   return api
 }
 export type Link = ReturnType<typeof link>
