@@ -11,6 +11,6 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rooms"] }],
   "vars": {
     "REGION": "apac-se",
-    "ORIGINS": "https://rasanai.jass.gg"
+    "ORIGINS": "https://rasanai.jass.gg,https://rasanai.vercel.app"
   }
 }
