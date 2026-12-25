@@ -22,8 +22,13 @@ export function lay(flour: Flour, s: Stroke, hour: number, seed: number | string
     const mm = Math.hypot(x1 - x0, z1 - z0) * 1000
     const wide = spreadOf(mm < 0.4 ? 9 : s[i + 2] / mm)
     // a place that is full takes no more, and no hand lets go of more than this at once
-    if (flour.amount(x1, z1) > most) { owed = 0; each?.(x1, z1, x0, z0); continue }
-    owed += Math.min(s[i + 2], 120) / CLUMP
+    let full = most < Infinity
+    for (let q = Math.max(1, Math.ceil(mm / 5)), k = 0; full && k <= q; k++) {
+      const x = x0 + ((x1 - x0) * k) / q, z = z0 + ((z1 - z0) * k) / q
+      full = flour.amount(x, z) > most && flour.amount(x + 0.005, z) > most && flour.amount(x - 0.005, z) > most && flour.amount(x, z + 0.005) > most && flour.amount(x, z - 0.005) > most
+    }
+    if (full) { owed = 0; each?.(x1, z1, x0, z0); continue }
+    owed += Math.min(s[i + 2], 200) / CLUMP
     const n = Math.floor(owed)
     owed -= n
     for (let k = 0; k < n; k++) {

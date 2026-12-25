@@ -80,7 +80,7 @@ function pickUp(lines: Line[], from: number): Stroke[] {
   }
 }
 
-const loading = Promise.all([makeHouse(), makeStreet(), Promise.race([share.today(date).catch(() => []), new Promise<Line[]>((ok) => setTimeout(() => ok([]), 3500))])])
+const loading = Promise.all([makeHouse(), makeStreet(), Promise.race([share.today(date).catch(() => []), new Promise<Line[]>((ok) => setTimeout(() => ok([]), 8000))])])
 measure()
 const wear = makeWear(renderer, date, radius)
 const flour = makeFlour(renderer, wear.texture, coarse ? 1024 : 2048)
