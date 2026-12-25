@@ -13,7 +13,7 @@ export const LIMITS = {
   logLists: 2000,
   listLength: 5000,
   storeKeys: 20_000,
-  storeLists: 500,
+  storeLists: 20_000,
   extraWorlds: 32,
   /** May a room remember what was said? */
   keepMessages: true as boolean,

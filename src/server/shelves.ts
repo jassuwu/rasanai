@@ -14,6 +14,8 @@ interface Shelf {
   bytes: number
   /** Gets what the first group of the name matched. */
   when?: (text: string, now: number) => boolean
+  /** May this follow what was kept last? */
+  after?: (value: any, last: { at: number; value: any } | undefined, now: number) => boolean
 }
 
 const SHELVES: Record<string, Shelf[]> = {
@@ -27,8 +29,9 @@ const SHELVES: Record<string, Shelf[]> = {
   ],
   kolam: [{ op: 'append', name: /^strokes$/, bytes: 16 * 1024 }],
   penpad: [
-    { op: 'append', name: /^sheet\d{1,3}$/, bytes: 24 * 1024 },
-    { op: 'append', name: /^torn$/, bytes: 1024 },
+    { op: 'append', name: /^sheet(\d|[1-9]\d|[1-3]\d\d)$/, bytes: 24 * 1024 },
+    // Sheets come off one after another, and nobody fills one in twenty seconds. A few may be missing: not everybody who tears stays to tell.
+    { op: 'append', name: /^torn$/, bytes: 64, after: (v, last, now) => { const was = last?.value.n ?? -1; return Number.isInteger(v?.n) && v.n > was && v.n <= was + 8 && (!last || now - last.at > 20_000) } },
   ],
   train: [{ op: 'append', name: /^waves$/, bytes: 8 * 1024 }],
 }
@@ -42,4 +45,10 @@ export function room(world: string, op: string, name: string, now = Date.now()):
     if (m && (!s.when || s.when(m[1], now))) return s.bytes
   }
   return 0
+}
+
+/** Whether this value may come after the last one in its list. */
+export function follows(world: string, name: string, value: unknown, last: () => { at: number; value: any } | undefined, now = Date.now()): boolean {
+  const s = Object.hasOwn(SHELVES, world) ? SHELVES[world].find((x) => x.op === 'append' && x.name.test(name)) : undefined
+  return !s?.after || s.after(value, last(), now)
 }

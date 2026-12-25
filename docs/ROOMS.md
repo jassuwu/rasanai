@@ -98,7 +98,7 @@ rather than "dry". `somewhere` picks among about 60 cities where it is raining n
 
 ## Limits and data
 
-All in `src/server/limits.ts`: 1000 rooms, 2000 sockets (40 per address), 20 000 keys and 500 lists per world, 512 MB
+All in `src/server/limits.ts`: 1000 rooms, 2000 sockets (40 per address), 20 000 keys and 20 000 lists per world, 512 MB
 in total. When storage is full, new writes are refused and nothing old is lost. The database holds world data and
 random ids. No addresses or other personal data are written; addresses are counted in memory only.
 `GET /api/health` and `GET /api/rooms` (counts per world) are open.

@@ -13,6 +13,8 @@ export interface DeskOptions {
   welcome: (req: Request) => boolean
   /** The most that may be written under this name, in bytes. Zero when nothing may. Without it, anything goes. */
   room?: (world: string, op: string, name: string) => number
+  /** May this value come after the last one in its list? When not, it is quietly left out. */
+  follows?: (world: string, list: string, value: unknown, last: () => { at: number; value: any } | undefined) => boolean
   /** Addresses that are never slowed down. */
   exempt?: (address: string) => boolean
 }
@@ -41,7 +43,7 @@ async function read(req: Request, most: number): Promise<string | null> {
 }
 
 /** Everything under /api, and who may open one more socket. The same for a machine (app.ts) and a Worker (../cloud/worker.ts). */
-export function openDesk({ store, limits, rain, counts, welcome, room, exempt }: DeskOptions) {
+export function openDesk({ store, limits, rain, counts, welcome, room, follows, exempt }: DeskOptions) {
   const started = Date.now()
   // Held in memory only, to slow down one noisy source. Never written anywhere.
   const addresses = new Map<string, Address>()
@@ -112,7 +114,11 @@ export function openDesk({ store, limits, rain, counts, welcome, room, exempt }:
       if (op === 'get') return json({ value: store.get(world, key()) })
       if (op === 'put') return store.put(world, key(), value(key()), from), json({ ok: true })
       if (op === 'claim') return json(store.claim(world, key(), value(key()), from))
-      if (op === 'append') return json({ id: store.append(world, list(), value(list()), from) })
+      if (op === 'append') {
+        const name = list(), text = value(name)
+        if (follows && !follows(world, name, JSON.parse(text), () => store.list(world, name, { limit: 1 })[0])) return json({ id: 0 })
+        return json({ id: store.append(world, name, text, from) })
+      }
       if (op === 'list') {
         const entries = store.list(world, list(), { limit: int(body.limit, 1, 1000, 200), since: cursor(body.since), before: cursor(body.before) })
         limit?.day.rows.spend(entries.length + 1)

@@ -1,5 +1,5 @@
 // Every sheet there has ever been: whose lines are on it, whether it is torn off, and what shows through from above.
-import { store, type Entry } from '@core/net'
+import { store } from '@core/net'
 import type { Field } from './ink/field'
 import { decoder, MOST_POINTS } from './ink/codec'
 import { PENS } from './ink/pens'
@@ -43,6 +43,8 @@ export function book(f: Field, name = '') {
   const sheets = new Map<number, Line[]>()
   const loading = new Map<number, Promise<Line[]>>()
   const cover = new Map<number, Uint8Array>()
+  /** Metres of line on a sheet: ink on ink in one corner fills it too. */
+  const metres = new Map<number, number>()
 
   async function kept(n: number): Promise<Line[]> {
     const out: Line[] = []
@@ -76,7 +78,7 @@ export function book(f: Field, name = '') {
   }
 
   function mark(c: Uint8Array, l: Line) {
-    let px = 0, py = 0, has = false
+    let px = 0, py = 0, has = false, mm = 0
     const wide = PENS[l.k].kind === 'marker' ? 1 : 0
     decoder(!!l.p, (x, y) => {
       const n = has ? Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / 4)) : 1
@@ -84,8 +86,10 @@ export function book(f: Field, name = '') {
         const cx = Math.floor(((has ? px + ((x - px) * i) / n : x) / W) * COLS), cy = Math.floor(((has ? py + ((y - py) * i) / n : y) / H) * ROWS)
         for (let a = cx; a <= cx + wide; a++) if (a >= 0 && a < COLS && cy >= 0 && cy < ROWS) c[cy * COLS + a] = Math.min(255, c[cy * COLS + a] + 1)
       }
+      mm += has ? Math.max(5, Math.hypot(x - px, y - py)) : 5
       px = x; py = y; has = true
     })(l.d)
+    metres.set(l.n, (metres.get(l.n) ?? 0) + mm / 1000)
   }
 
   const b = {
@@ -102,10 +106,10 @@ export function book(f: Field, name = '') {
     fullness(n: number) {
       const list = b.known(n)
       let c = cover.get(n)
-      if (!c) { c = new Uint8Array(COLS * ROWS); for (const l of list) mark(c, l); cover.set(n, c) }
+      if (!c) { c = new Uint8Array(COLS * ROWS); metres.set(n, 0); for (const l of list) mark(c, l); cover.set(n, c) }
       let hit = 0
       for (let i = 0; i < c.length; i++) hit += Math.min(3, c[i]) / 3
-      return Math.max(hit / c.length / 0.66, list.length / 900)
+      return Math.max(hit / c.length / 0.66, list.length / 900, metres.get(n)! / 500)
     },
     /** Lay a whole sheet down at once: what came through from the two above it, then its own lines in order. */
     draw(n: number) {
@@ -124,19 +128,12 @@ export function book(f: Field, name = '') {
       f.flush()
       f.settle()
     },
-    /** The last few that came off. They come off one after another, so whatever else is in the list never was a sheet. */
+    /** The last few that came off. The server keeps them in order (src/server/shelves.ts). */
     async torn(limit = 12): Promise<Torn[]> {
-      const said: Entry[] = [], out: Torn[] = []
-      for (let page = 0, before: number | undefined; page < 6; page++) {
-        const got = await db.list('torn', { limit: 1000, before }).catch(() => [])
-        if (!got.length) break
-        said.unshift(...got)
-        before = got[0].id
-      }
-      for (const e of said) if (e.value?.n === out.length && (!out.length || e.at - out[out.length - 1].at > 60_000)) out.push({ n: out.length, at: e.at })
-      return out.slice(-limit)
+      const all = await db.list('torn', { limit }).catch(() => [])
+      return all.map((e) => ({ n: e.value?.n, at: e.at })).filter((t) => Number.isInteger(t.n) && t.n >= 0)
     },
-    /** Two people may pull at once. Then it is written down twice, and `torn` reads it once. */
+    /** Two people may pull at once. Then the server writes down the first. */
     async tear(n: number, at: number) { await db.append('torn', { n, at }) },
   }
 
@@ -150,7 +147,7 @@ export function book(f: Field, name = '') {
       laid += f.queued - was
       if (f.queued > 60_000) f.flush(through && { dentOnly: true })
       // far more than a full sheet holds
-      if (laid > 600_000) break
+      if (laid > 1_000_000) break
     }
     return lines.length > 0
   }

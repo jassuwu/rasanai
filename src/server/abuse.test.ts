@@ -134,3 +134,18 @@ test('large values are read a few at a time', () => {
   expect(small.list('w', 'l', { before: 100, limit: 70 }).map((e) => e.value)).toEqual(Array.from({ length: 70 }, (_, i) => i + 29))
   s.close(); small.close()
 })
+
+test('sheets of the pad come off in order', () => {
+  let now = 1e12
+  const list: { at: number; value: { n: number } }[] = []
+  const tear = (n: unknown) => { const ok = shelves.follows('penpad', 'torn', { n }, () => list.at(-1), now); if (ok) list.push({ at: now, value: { n: n as number } }); return ok }
+  expect(tear(9)).toBe(false)
+  for (let n = 0; n < 40; n++) { now += 30_000; expect(tear(n)).toBe(true); expect(tear(n)).toBe(false) }
+  for (const n of [null, 'x', -1, 0, 39, 40.5, 1e9]) { now += 30_000; expect(tear(n)).toBe(false) }
+  now = list.at(-1)!.at + 5000
+  expect(tear(40)).toBe(false)
+  now += 30_000
+  expect(tear(41)).toBe(true)
+  expect(shelves.follows('train', 'waves', {}, () => { throw new Error('never asked') })).toBe(true)
+  expect([shelves.room('penpad', 'append', 'sheet399'), shelves.room('penpad', 'append', 'sheet400'), shelves.room('penpad', 'append', 'sheet07')]).toEqual([24 * 1024, 0, 0])
+})

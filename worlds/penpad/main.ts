@@ -109,14 +109,14 @@ await under.fill([...known, { n: -1, at: MADE() }, { n: -2, at: MADE() }])
 pages.draw(sheet)
 function MADE() { return Date.UTC(2026, 11, 24, 10) }
 
-let coming = false, rung = -9
+let coming = false, rung = -9, tornAt = -99
 const crowd = people(scene, f, pad, {
   name,
   sheet: open,
   onLine: (l) => pages.add(l),
   onBell: () => { if (st.time - rung > 0.25) { rung = st.time; ring(false) } },
   // a sheet comes off when it is full, and one at a time
-  onTear: (n) => { if (n === sheet && !coming && pages.fullness(n) >= 0.9) { coming = true; void tornByOther(n, Math.round(crowd.room.now())).finally(() => { coming = false }) } },
+  onTear: (n) => { if (n === sheet && !coming && st.time - tornAt > 20 && pages.fullness(n) >= 0.9) { coming = true; void tornByOther(n, Math.round(crowd.room.now())).finally(() => { coming = false }) } },
 })
 
 // ---------- the pen in the hand
@@ -414,6 +414,7 @@ async function tear(mine: boolean, at: number) {
   busy = true
   const n = sheet
   sheet = n + 1
+  tornAt = st.time
   void pages.get(sheet + 1)
   if (mine) {
     crowd.room.send({ tear: n, at })

@@ -46,7 +46,7 @@ export function start(o: Options = {}) {
     try { return new URL(origin).host === req.headers.get('host') } catch { return false }
   }
   const exempt = (address: string) => exemptLoopback && /^(127\.|::1$|::ffff:127\.)/.test(address)
-  const desk = openDesk({ store, limits, rain: weather(o.fetcher), counts: hub.counts, welcome, exempt, room: o.production ? shelves.room : undefined })
+  const desk = openDesk({ store, limits, rain: weather(o.fetcher), counts: hub.counts, welcome, exempt, room: o.production ? shelves.room : undefined, follows: o.production ? shelves.follows : undefined })
   const sweep = setInterval(desk.sweep, 60_000)
 
   function addressOf(req: Request, server: Server<Socket>): string {

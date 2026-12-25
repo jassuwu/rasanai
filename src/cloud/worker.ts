@@ -11,7 +11,7 @@ import { openDesk } from '../server/desk.ts'
 import { LIMITS } from '../server/limits.ts'
 import { weather } from '../server/rain.ts'
 import { roomHub, socketData, type Socket, type Wire } from '../server/rooms.ts'
-import { room } from '../server/shelves.ts'
+import { follows, room } from '../server/shelves.ts'
 
 // The little of Cloudflare's runtime we touch. Their full types clash with the browser's.
 interface Fetcher { fetch(r: Request): Promise<Response> }
@@ -71,7 +71,7 @@ export class Rooms {
     const store = makeStore({ all: (query, ...values) => sql.exec(query, ...values).toArray(), bytes: () => sql.databaseSize, close() {} }, { limits: LIMIT, worlds: [...worlds] })
     this.hub = roomHub(store, LIMIT, 15, (world) => worlds.has(world))
     this.hub.attach((topic, text) => this.publish(topic, text))
-    this.desk = openDesk({ store, limits: LIMIT, rain: weather((url, init) => fetch(url, init)), counts: this.hub.counts, welcome: (req) => !!known(env, req), room: (world, op, name) => (world === env.EXTRA && op !== 'put' ? LIMIT.valueBytes : room(world, op, name)) })
+    this.desk = openDesk({ store, limits: LIMIT, rain: weather((url, init) => fetch(url, init)), counts: this.hub.counts, welcome: (req) => !!known(env, req), room: (world, op, name) => (world === env.EXTRA && op !== 'put' ? LIMIT.valueBytes : room(world, op, name)), follows })
   }
 
   fetch(req: Request): Response | Promise<Response> {
