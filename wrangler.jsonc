@@ -1,0 +1,16 @@
+{
+  // The rooms server on Cloudflare's free plan: `bun run rooms:deploy`. The site itself is on Vercel. See docs/HOSTING.md.
+  "name": "rasanai-rooms",
+  "main": "src/cloud/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Rooms" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Rooms"] }],
+  "vars": {
+    "REGION": "apac-se",
+    "ORIGINS": "https://rasanai.jass.gg"
+  }
+}
