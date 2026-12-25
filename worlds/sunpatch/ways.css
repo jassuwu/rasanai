@@ -1,0 +1,6 @@
+/* Two ways in, after dark: the big one is the promise, the small one is what there is. */
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 10px; }
+.ways .enter { margin-top: 0; }
+.ways .now { font: inherit; font-size: 15px; font-weight: 560; padding: 9px 15px 10px; border: 1px solid rgb(243 239 230 / .42); border-radius: 999px; background: rgb(12 14 20 / .22); text-shadow: var(--veil); cursor: pointer; transition: border-color .18s ease; }
+.ways .now:hover { border-color: rgb(243 239 230 / .85); }
+.ways .now:active { background: rgb(12 14 20 / .4); }
