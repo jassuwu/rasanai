@@ -3,6 +3,7 @@ import { audio } from '@core/audio'
 import { clamp } from '@core/feel'
 import { samples } from '@core/samples.gen'
 import { STOREY, type Place } from './car.ts'
+import { file } from '@core/files'
 
 const { ctx } = audio
 const r = (a: number, b: number) => a + Math.random() * (b - a)
@@ -23,7 +24,7 @@ function placed(at: { x: number; y: number; z: number }, dest: AudioNode, near =
 function recorded(name: string, dest: AudioNode) {
   const url = samples[name]?.url
   if (!url) return
-  fetch(url).then((x) => x.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => {
+  fetch(file(url)).then((x) => x.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => {
     const s = ctx.createBufferSource()
     s.buffer = b; s.loop = true
     s.connect(dest)

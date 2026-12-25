@@ -1,6 +1,7 @@
 import type * as THREE from 'three/webgpu'
 import { audio, type PlayOptions, type Voice } from '@core/audio'
 import { clamp, damp } from '@core/feel'
+import { file } from '@core/files'
 import { deck, tapeCurve, type Clip } from './music/deck'
 import type { PartySet } from './music/clock'
 import { space } from './music/space'
@@ -15,7 +16,7 @@ export interface At { x: number; y: number; z: number }
 
 /** Every encoder adds its own silence. There is one click at 0.1 s, and everything is measured from where it lands. */
 async function open(box: Box, into: Map<string, Clip>) {
-  const b = await fetch(BASE + box + '.m4a').then((r) => { if (!r.ok) throw new Error('no recording called ' + String(box)); return r.arrayBuffer() }).then((x) => ctx.decodeAudioData(x))
+  const b = await fetch(file(BASE + box + '.m4a')).then((r) => { if (!r.ok) throw new Error('no recording called ' + String(box)); return r.arrayBuffer() }).then((x) => ctx.decodeAudioData(x))
   const d = b.getChannelData(0), end = Math.min(d.length, Math.floor(b.sampleRate * 0.24))
   let top = 0, where = Math.round(b.sampleRate * 0.1)
   for (let i = 0; i < end; i++) if (Math.abs(d[i]) > top) { top = Math.abs(d[i]); where = i }
@@ -124,8 +125,8 @@ export async function sound(set: PartySet) {
     sigh(loud = 1) { lung.sigh(loud) },
     knock(pattern: number[], hard = 1) { pattern.forEach((t, i) => some('knock', 3, { delay: t, gain: (0.62 + 0.16 * (i % 2)) * hard, at: { x: 0.36, y: 1.45, z: ROOM.z0 }, near: 0.9, lowpass: 2600, room: 0.6, spread: 0.02 })) },
     /** Somebody close to the other side of the door, through the same door as everything else. */
-    async say(file: string, loud = 5.5, delay = 0) {
-      const b = await fetch(BASE + file).then((r) => r.arrayBuffer()).then((x) => ctx.decodeAudioData(x)).catch(() => null)
+    async say(line: string, loud = 5.5, delay = 0) {
+      const b = await fetch(file(BASE + line)).then((r) => r.arrayBuffer()).then((x) => ctx.decodeAudioData(x)).catch(() => null)
       if (!b) return
       const s = ctx.createBufferSource(), g = ctx.createGain(), hp = ctx.createBiquadFilter(), soft = ctx.createWaveShaper()
       s.buffer = b; g.gain.value = loud; hp.type = 'highpass'; hp.frequency.value = 210; soft.curve = tapeCurve(1.2, 0.05) as any

@@ -2,6 +2,7 @@
 // tools/hand/pack.ts writes it. Always stored as a right hand; the left is mirrored here.
 import * as THREE from 'three/webgpu'
 import type { Finger, Side } from './types'
+import { file } from '../files.ts'
 
 export type JointKind = 'fixed' | 'meta' | 'knuckle' | 'hinge' | 'thumb' | 'tip' | 'half' | 'arm'
 export interface JointSpec {
@@ -54,7 +55,7 @@ const types = { i16: Int16Array, u16: Uint16Array, u32: Uint32Array, u8: Uint8Ar
 const cache = new Map<string, Promise<Asset>>()
 
 async function fetchRaw(url: string) {
-  const res = await fetch(url)
+  const res = await fetch(file(url))
   if (!res.ok) throw new Error(`hand asset ${res.status}`)
   const stream = res.body!.pipeThrough(new DecompressionStream('deflate-raw'))
   return new Response(stream).arrayBuffer()

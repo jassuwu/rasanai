@@ -6,6 +6,7 @@ import { CABINET, GLASS, HX } from './place'
 import type { Reception } from './reception'
 import type { Feel } from './touch'
 import type { Tube } from './tube'
+import { file } from '@core/files'
 
 const { ctx } = audio
 const r = random('sound')
@@ -131,7 +132,7 @@ export function sound(st: Stage, feel: Feel, crt: Tube, air: Reception, clock: T
   const talkGain = ctx.createGain(); talkGain.gain.value = 0
   const talkF = ctx.createBiquadFilter(); talkF.type = 'bandpass'; talkF.frequency.value = 1300; talkF.Q.value = 0.9
   talkF.connect(talkGain).connect(cone)
-  void fetch('/lib/audio/talk-through-wall.loop.ogg').then((f) => f.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => {
+  void fetch(file('/lib/audio/talk-through-wall.loop.ogg')).then((f) => f.arrayBuffer()).then((b) => ctx.decodeAudioData(b)).then((b) => {
     const talk = ctx.createBufferSource()
     talk.buffer = b; talk.loop = true; talk.playbackRate.value = 1.06
     talk.connect(talkF); talk.connect(tape); talk.start(0, Math.random() * b.duration)

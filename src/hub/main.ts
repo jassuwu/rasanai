@@ -11,5 +11,6 @@ async function capable() {
 
 if (await capable()) {
   const { block } = await import('./block/block.ts')
-  await block(ui).catch((e) => { console.error(e); ui.plain() })
+  // With its files on another host, a page that fails gets a second chance with its own copies first, see tools/ship.ts.
+  await block(ui).catch((e) => { if ((globalThis as any).__files) throw e; console.error(e); ui.plain() })
 } else ui.plain()

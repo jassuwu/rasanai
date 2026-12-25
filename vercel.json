@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "VITE_ROOMS=https://rasanai-rooms.haboku.workers.dev bunx vite build",
+  "buildCommand": "export FILES=https://rasanai-files.haboku.workers.dev VITE_ROOMS=https://rasanai-rooms.haboku.workers.dev; bunx vite build && bun tools/files.ts check",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [

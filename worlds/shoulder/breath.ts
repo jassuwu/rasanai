@@ -1,4 +1,5 @@
 import { samples } from '@core/samples.gen'
+import { file as hosted } from '@core/files'
 
 /** Where each breath begins and ends in the library's `breathing-sleep`, in seconds: in, in, out, out. */
 const CUTS = [
@@ -11,7 +12,7 @@ const CUTS = [
  * breath longer without making it lower, and on moving air nobody can hear the joins.
  */
 export async function slices(ctx: AudioContext, into: { ins: AudioBuffer[]; outs: AudioBuffer[] }, rest: () => Promise<unknown>, stretch = 1.5) {
-  const file = await ctx.decodeAudioData(await (await fetch(samples['breathing-sleep'].url)).arrayBuffer())
+  const file = await ctx.decodeAudioData(await (await fetch(hosted(samples['breathing-sleep'].url))).arrayBuffer())
   const from = file.getChannelData(0), rate = file.sampleRate, grain = Math.floor(rate * 0.07), hop = grain >> 1
   const cut = (a: number, b: number, rise: number, fall: number) => {
     const start = Math.floor(a * rate), n = Math.floor((b - a) * rate), long = Math.floor(n * stretch), out = ctx.createBuffer(1, long, rate), d = out.getChannelData(0)

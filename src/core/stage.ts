@@ -11,6 +11,7 @@ import { reprojectedBeauty } from 'three/addons/tsl/display/ReprojectedBeautyNod
 import { ssgi } from 'three/addons/tsl/display/SSGINode.js'
 import { ssr } from 'three/addons/tsl/display/SSRNode.js'
 import './motion.ts'
+import { file } from './files.ts'
 import { unpacked } from './picture.ts'
 import { upscale } from './upscale'
 import { temporalReproject } from 'three/addons/tsl/display/TemporalReprojectNode.js'
@@ -132,7 +133,7 @@ if (ahead()) try { localStorage.setItem('door', 'opening') } catch {}
 
 /** Everything here is written for WebGPU, and half of it would come out black without it. So it says so, over the picture. */
 function sorry(slug: string): Promise<never> {
-  document.body.innerHTML = `<div style="position:fixed;inset:0;background:linear-gradient(#0009,#000c),url(/worlds/${slug}/poster.jpg) center/cover"></div>
+  document.body.innerHTML = `<div style="position:fixed;inset:0;background:linear-gradient(#0009,#000c),url(${file(`/worlds/${slug}/poster.jpg`)}) center/cover"></div>
     <p style="position:fixed;inset:0;margin:0;display:grid;place-content:center;gap:1em;text-align:center;padding:24px;color:#f3efe6;font:19px/1.5 system-ui">this needs webgpu, and this browser doesn't have it.<br>a recent chrome, edge or safari does.<a style="color:inherit;text-underline-offset:.2em" href="/#${slug}">back to all of them</a></p>`
   // Coming from the front page, its picture lies over this one until the page says it is ready, see title.css.
   document.documentElement.classList.add('ready')

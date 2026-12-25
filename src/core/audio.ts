@@ -1,6 +1,7 @@
 import type { Camera, Vector3 } from 'three/webgpu'
 import { clamp } from './feel.ts'
 import { samples } from './samples.gen.ts'
+import { file } from './files.ts'
 
 export type BusName = 'world' | 'foley' | 'voice' | 'music'
 
@@ -71,7 +72,7 @@ let live = false
 function load(url: string): Promise<AudioBuffer> {
   let p = cache.get(url)
   if (!p) {
-    p = fetch(url).then((r) => { if (!r.ok) throw new Error('no sound at ' + url); return r.arrayBuffer() }).then((b) => ctx.decodeAudioData(b))
+    p = fetch(file(url)).then((r) => { if (!r.ok) throw new Error('no sound at ' + url); return r.arrayBuffer() }).then((b) => ctx.decodeAudioData(b))
     cache.set(url, p)
   }
   return p

@@ -3,6 +3,7 @@ import { samples } from '@core/samples.gen'
 import { clamp, damp, drift } from '@core/feel'
 import type { Arm } from './arm'
 import type { Activity } from './sim/grains'
+import { file } from '@core/files'
 
 /**
  * Every tick is one grain touching another: an impulse into a small, short, dull resonance. A few a second are single
@@ -112,7 +113,7 @@ const TAKES = ['rice-hand-01', 'rice-hand-02', 'rice-hand-03', 'rice-hand-04', '
 /** The recordings end to end, and where the hand is actually moving in them, each cut brought to one loudness. */
 async function tape(ctx: BaseAudioContext) {
   const parts = await Promise.all(TAKES.map(async (n) => {
-    const b = await ctx.decodeAudioData(await (await fetch(samples[n].url)).arrayBuffer())
+    const b = await ctx.decodeAudioData(await (await fetch(file(samples[n].url))).arrayBuffer())
     const x = b.getChannelData(0)
     // Below the grains there is only the phone being handled. Two gentle poles take it away.
     const k = Math.exp(-2 * Math.PI * 300 / b.sampleRate)

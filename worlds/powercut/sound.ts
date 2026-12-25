@@ -5,6 +5,7 @@ import { clamp, random } from '@core/feel'
 import { BULB, FAN, FRIDGE, PLATE_IN, ROOM, SCREEN, TUBE } from './plan.ts'
 import { samples } from '@core/samples.gen'
 import { chatter, chorus, level } from './voices.ts'
+import { file } from '@core/files'
 
 const ctx = audio.ctx
 const r = random(8)
@@ -53,7 +54,7 @@ const white = () => Math.random() * 2 - 1
 const TAPES = ['fridge-hum', 'fridge-stop', 'table-fan', 'street-balcony', 'night-crickets', ...[1, 2, 3, 4].map((i) => 'crowd-ohh-0' + i), ...[1, 2, 3, 4, 5, 6, 7].map((i) => 'dog-far-0' + i), ...[1, 2, 4, 5, 6].map((i) => 'match-strike-0' + i)]
 const tape: Record<string, AudioBuffer | undefined> = {}
 const fetchTapes = () => Promise.all(TAPES.map(async (n) => {
-  try { tape[n] = await ctx.decodeAudioData(await (await fetch(samples[n].url)).arrayBuffer()) } catch {}
+  try { tape[n] = await ctx.decodeAudioData(await (await fetch(file(samples[n].url))).arrayBuffer()) } catch {}
 }))
 /** A stretch of a recording with a soft end, placed somewhere. */
 function piece(n: string, o: { gain: number; at: { x: number; y: number; z: number }; near: number; from: number; hold: number; fade: number; low?: number; room?: number; delay?: number; rate?: number; bus?: 'world' | 'voice' }) {

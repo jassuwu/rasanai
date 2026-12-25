@@ -1,0 +1,9 @@
+{
+  // The heavy files on Cloudflare: plain files, no code, traffic is not counted. `bun run files:deploy`. See docs/HOSTING.md.
+  "name": "rasanai-files",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./dist-files" }
+}

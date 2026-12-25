@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { attribute, bumpMap, faceDirection, float, mix, mx_fractal_noise_float, mx_noise_float, positionLocal, sin, smoothstep, uniform, uv, vec3 } from 'three/tsl'
 import { edgelight, own, tone } from './place.ts'
+import { file } from '@core/files'
 
 /** The grid the wool was hung on, in tools/cloth/drape.ts: threads across, threads down, and how the file counts metres. */
 const NU = 84, NV = 44, UNIT = 1 / 8000
@@ -66,7 +67,7 @@ function hollows(p: Float32Array, n: ArrayLike<number>, count: number) {
  * and with the glass held out to you. It was hung on his own body once, thread by thread, and only goes from one state to the next here.
  */
 export async function shawl(id: string, look: Look) {
-  const raw = new Int16Array(await (await fetch(`${import.meta.env.BASE_URL}worlds/chai/${id}.shawl`)).arrayBuffer())
+  const raw = new Int16Array(await (await fetch(file(`${import.meta.env.BASE_URL}worlds/chai/${id}.shawl`))).arrayBuffer())
   const size = (NU + 1) * (NV + 1) * 3
   const shapes = [0, 1, 2, 3].map((s) => { const cloth = finer(raw, s * size), more: number[] = []; fringe(cloth, more); const all = new Float32Array(cloth.length + more.length); all.set(cloth); all.set(more, cloth.length); return all })
   const wool = (U + 1) * (V + 1), index: number[] = []

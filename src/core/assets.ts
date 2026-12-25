@@ -6,6 +6,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { catalog } from './assets.gen'
 import { picture } from './picture.ts'
+import { file } from './files.ts'
 
 export { catalog }
 export type { HdriInfo, ModelInfo, SurfaceInfo } from './assets.gen'
@@ -69,7 +70,7 @@ function toNodeMaterial(source: THREE.Material): THREE.Material {
 }
 
 async function loadModel(id: string): Promise<THREE.Group> {
-  const scene = (await gltf.loadAsync(`${base}models/${id}.glb`).catch((e) => { throw missing('model', id, e) })).scene
+  const scene = (await gltf.loadAsync(file(`${base}models/${id}.glb`)).catch((e) => { throw missing('model', id, e) })).scene
   const made = new Map<THREE.Material, THREE.Material>()
   const convert = (m: THREE.Material) => {
     let n = made.get(m)
@@ -192,7 +193,7 @@ const skies = new Map<string, Promise<THREE.DataTexture>>()
 /** Equirectangular, mapping set: use as scene.environment and/or scene.background. */
 export function hdri(id: string): Promise<THREE.DataTexture> {
   return cached(skies, id, async () => {
-    const t = await hdr.loadAsync(`${base}hdri/${id}.hdr`).catch((e) => { throw missing('hdri', id, e) })
+    const t = await hdr.loadAsync(file(`${base}hdri/${id}.hdr`)).catch((e) => { throw missing('hdri', id, e) })
     t.mapping = THREE.EquirectangularReflectionMapping
     t.name = id
     return t

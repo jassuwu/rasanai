@@ -6,10 +6,11 @@ import { lathe, loft, merge, mesh, oval, profile, put, slab, tube, type Ring } f
 import { abs, attribute, cameraPosition, color, cos, exp, float, grain, mapTo, max, mix, normalize, normalView, noiseAt, plain, pmremTexture, positionLocal, positionViewDirection, positionWorld, pow, printed, reflect, reflectVector, sheet, sin, smoothstep, texture, uniform, uv, vec3, type N } from './mats'
 import { ROOM } from './plan'
 import { PRINT, type Print } from './print.gen'
+import { file } from '@core/files'
 
 /** Fills the printed sheet that the shared material already points at. */
 export const loadPrint = async () => {
-  sheet.image = await new THREE.ImageLoader().loadAsync(`${import.meta.env.BASE_URL}worlds/party/print.webp`)
+  sheet.image = await new THREE.ImageLoader().loadAsync(file(`${import.meta.env.BASE_URL}worlds/party/print.webp`))
   sheet.needsUpdate = true
 }
 

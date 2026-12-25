@@ -1,3 +1,5 @@
+import { file } from '@core/files'
+
 // Everything in the room that comes from the shared library. bake.ts cuts these down, room.ts loads them.
 export const MODELS = [
   'dining_table', 'dining_chair_02', 'SchoolChair_01', 'painted_wooden_chair_01', 'Chandelier_01', 'tea_set_01', 'jug_01', 'side_table_01', 'chess_set', 'ArmChair_01', 'wooden_stool_01',
@@ -18,8 +20,8 @@ export const big = (id: string, size: readonly number[]) => Math.max(...size) > 
 /** The library's address of something to the address of its smaller copy here, and everything else as it is. */
 export function nearer(url: string) {
   const model = /\/lib\/models\/(\w+)\.glb$/.exec(url)
-  if (model && MODELS.includes(model[1])) return `/worlds/match/room/${model[1]}.glb`
+  if (model && MODELS.includes(model[1])) return file(`/worlds/match/room/${model[1]}.glb`)
   const tile = /\/lib\/surfaces\/(\w+)\/(diff|nor|arm)\.webp$/.exec(url)
-  if (tile && TILES.includes(tile[1])) return `/worlds/match/room/${tile[1]}-${tile[2]}.webp`
+  if (tile && TILES.includes(tile[1])) return file(`/worlds/match/room/${tile[1]}-${tile[2]}.webp`)
   return url
 }

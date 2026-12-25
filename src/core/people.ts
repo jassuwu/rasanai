@@ -8,6 +8,7 @@ import { Face, type FaceShape } from './people/face.ts'
 import { materials, type Maps, type PersonMaterials } from './people/materials.ts'
 import { pose as makePose, type Pose, type PoseName } from './people/poses.ts'
 import { Rig, drift, random, type Body, type BoneName, type Chain, type Side } from './people/rig.ts'
+import { file } from './files.ts'
 
 export { people }
 export { CLIPS } from './people/clips.gen.ts'
@@ -45,7 +46,7 @@ export interface Person {
   dispose(): void
 }
 
-const base = import.meta.env?.BASE_URL ?? '/'
+const base = `${import.meta.env?.BASE_URL ?? '/'}lib/people/`
 const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 
 interface Extras { height: number; eyeL: number[]; eyeR: number[]; eyeRadius: number; iris: number; gaze: [number, number] }
@@ -64,12 +65,12 @@ function template(id: PersonId, light: boolean): Promise<Template> {
 }
 
 async function open(key: string, light: boolean): Promise<Template> {
-  const url = `${base}lib/people/${key}.glb`
+  const url = file(`${base}${key}.glb`)
   // one dropped connection should not cost a room its people
-  const file = await gltf.loadAsync(url).catch(async () => { await new Promise((ok) => setTimeout(ok, 700)); return gltf.loadAsync(url) }).catch((cause) => { throw new Error(`@core/people: cannot load "${key}"`, { cause }) })
+  const read = await gltf.loadAsync(url).catch(async () => { await new Promise((ok) => setTimeout(ok, 700)); return gltf.loadAsync(url) }).catch((cause) => { throw new Error(`@core/people: cannot load "${key}"`, { cause }) })
   const parts: Record<string, THREE.SkinnedMesh> = {}
   const maps: Record<string, Maps> = {}
-  file.scene.traverse((o) => {
+  read.scene.traverse((o) => {
     const m = o as THREE.SkinnedMesh
     if (!m.isSkinnedMesh) return
     const name = m.name.replace('part_', '')
@@ -81,7 +82,7 @@ async function open(key: string, light: boolean): Promise<Template> {
   })
   const grown = maps.lashes && !maps.lashes.color
   if (!maps.hair && maps.lashes && !grown) maps.hair = maps.lashes
-  const root = file.scene.children[0]
+  const root = read.scene.children[0]
   const extras = root.userData as Extras
   return { root, parts, extras, materials: materials(maps, extras, light, grown) }
 }
@@ -490,6 +491,6 @@ function spring(s: number[], to: number, time: number, dt: number) {
 
 export async function person(id: PersonId, o: PersonOptions = {}): Promise<Person> {
   if (!(id in people)) throw new Error(`@core/people: nobody called "${id}"`)
-  const [tpl, lib] = await Promise.all([template(id, !!o.light), clips(base)])
+  const [tpl, lib] = await Promise.all([template(id, !!o.light), clips(file(`${base}clips.bin`))])
   return new Someone(id, tpl, lib, o.seed ?? ++born)
 }

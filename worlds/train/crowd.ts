@@ -5,6 +5,7 @@ import { COACH } from './plan.ts'
 import { formation, type Train } from './train.ts'
 import { mx_noise_float, positionLocal, smoothstep, texture, uv } from './tsl.ts'
 import { picture } from '@core/picture'
+import { file } from '@core/files'
 
 interface Head { pose: string; id: string; vertices: number; indices: number; at: number }
 
@@ -12,7 +13,7 @@ interface Head { pose: string; id: string; vertices: number; indices: number; at
 export async function crowd(train: Train) {
   const base = `${import.meta.env.BASE_URL}worlds/train/`
   const [bytes, atlas] = await Promise.all([
-    fetch(base + 'riders.bin').then((r) => r.arrayBuffer()),
+    fetch(file(base + 'riders.bin')).then((r) => r.arrayBuffer()),
     picture(base + 'riders.webp'),
   ])
   atlas.flipY = false

@@ -19,6 +19,7 @@ import { passing } from './passing.ts'
 import { road } from './road.ts'
 import { sounds, type Sounds } from './sound.ts'
 import { homeSounds } from './sound-home.ts'
+import { file } from '@core/files'
 const st = await stage({
   slug: 'backseat', fov: 54, near: 0.03, far: 260, dof: true, gi: { intensity: 5, radius: 2.5, thickness: 0.25 }, hdr: lidPass,
   look: { exposure: 3.4, focus: 1, focusRange: 1.1, bokeh: 1.1, contrast: 1.1, saturation: 1.14, vignette: 0.35, grain: 0.026, bloom: 0.3, bloomThreshold: 1, shadows: '#7c7f8a', highlights: '#85807a' },
@@ -31,7 +32,7 @@ const [car, out] = await Promise.all([openCar('/worlds/backseat/car.bin'), road(
 const room = await cabin(scene, car)
 const glass = windows(scene)
 const people = await family(scene, gridLight(car), room.parts.coat[0].userData.worn)
-const lines: Record<string, Lines> = await fetch('/worlds/backseat/voices.json').then((r) => r.json())
+const lines: Record<string, Lines> = await fetch(file('/worlds/backseat/voices.json')).then((r) => r.json())
 people.use(lines.voices)
 const g = gaze(st, p, { at: new THREE.Vector3(-0.43, 0.64, 0.74), az: 28, el: 20, tilt: 7, left: 82, right: 56, up: 30, down: 26, fov: 54, slide: 0.16 })
 const eyes = eyelids()

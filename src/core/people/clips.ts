@@ -9,8 +9,8 @@ export const ANCHORS = ['atHips', 'atFootL', 'atFootR'] as const
 interface Head { id: ClipName; dur: number; n: number; m: number; at: number; loop: boolean }
 
 let library: Promise<Map<ClipName, THREE.AnimationClip>> | null = null
-export function clips(base: string) {
-  library ??= load(`${base}lib/people/clips.bin`).catch((e) => { library = null; throw e })
+export function clips(url: string) {
+  library ??= load(url).catch((e) => { library = null; throw e })
   return library
 }
 

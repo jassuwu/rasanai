@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { random } from '@core/feel'
 import { leafBytes } from './stamps.ts'
 import { picture } from '@core/picture'
+import { file } from '@core/files'
 
 /** A box with worn edges whose uvs are in metres, `u` across and `v` along, starting at a chosen place in the texture. */
 export function block(w: number, h: number, l: number, o: { bevel?: number; seed?: number; crook?: number; uv?: [number, number, number, number]; segments?: number } = {}) {
@@ -125,7 +126,7 @@ export const merge = (list: THREE.BufferGeometry[]) => mergeGeometries(list)!
 
 /** Loads one file of several models, by the names of its top nodes. Materials become node materials so they can be added to. */
 export async function pack(url: string): Promise<Record<string, THREE.Group>> {
-  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(file(url))
   const made = new Map<THREE.Material, THREE.Material>()
   scene.traverse((o) => {
     const m = o as THREE.Mesh

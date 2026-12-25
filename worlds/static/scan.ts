@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { attribute, normalMap, texture, uv, vec2 } from 'three/tsl'
+import { file } from '@core/files'
 
 /** The still room, worked out beforehand by bake/ and kept in a handful of files. */
 export interface Baked {
@@ -18,7 +19,7 @@ export interface Baked {
 const at = '/worlds/static/'
 
 export async function picture(name: string, colour = false): Promise<THREE.Texture> {
-  const blob = await (await fetch(`${at}${name}.webp`)).blob()
+  const blob = await (await fetch(file(`${at}${name}.webp`))).blob()
   const t = new THREE.Texture(await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }) as any)
   t.flipY = false
   t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace
@@ -31,7 +32,7 @@ export async function picture(name: string, colour = false): Promise<THREE.Textu
 export async function baked(): Promise<Baked> {
   const sets = ['wall', 'teak', 'floor', 'props', 'tv'] as const
   const [bin, view, slide, ...made] = await Promise.all([
-    fetch(`${at}room.bin`).then((r) => r.arrayBuffer()), picture('room-view'), picture('slide-view'),
+    fetch(file(`${at}room.bin`)).then((r) => r.arrayBuffer()), picture('room-view'), picture('slide-view'),
     ...sets.map((s) => Promise.all([picture(`${s}-col`, true), picture(`${s}-nor`), picture(`${s}-arm`)]).then(([a, b, c]) => material(a, b, c))),
   ])
   const n = new DataView(bin).getUint32(0, true)

@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu'
 import { attribute, clearcoatRoughness, float, getParallaxCorrectNormal, lights, normalWorld, pmremTexture, reflectVector, roughness, texture, uniform, uv, vec3 } from 'three/tsl'
 import { ROOM as R } from './plan.ts'
+import { file } from '@core/files'
 
 /** A flame is not a point: right beside it, it is a small bright patch, and nothing it lights goes to infinity. */
 export class Glow extends THREE.PointLight {}
@@ -128,7 +129,7 @@ export function fix<T extends THREE.Object3D>(o: T, how: { occlude?: boolean; sh
 
 /** Takes the pictures of light and hands every surface its share. */
 export async function loadLight(url: string) {
-  const r = await fetch(url).catch(() => null)
+  const r = await fetch(file(url)).catch(() => null)
   if (!r?.ok) { console.warn('[powercut] no baked light yet'); return false }
   const raw = await new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   const head = new DataView(raw).getUint32(0, true)

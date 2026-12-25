@@ -5,6 +5,7 @@ import { TOOL } from './field.ts'
 import { Player, fair, fromText, sound, toText, type Mark } from './strokes.ts'
 import { EPOCH_DAY, practice } from './time.ts'
 import Replay from './replay.worker.ts?worker'
+import { file } from '@core/files'
 
 const lab = new URLSearchParams(location.search).has('lab')
 const WORLD = lab ? 'cement-lab' : 'cement'
@@ -17,8 +18,8 @@ interface Presence { p?: number[] | null; t?: number }
 /** Asks a worker for finished slabs, so that a year of writing never costs a frame. */
 export async function reader() {
   const [palm, print] = await Promise.all([
-    fetch('/worlds/cement/palm.bin').then((r) => r.arrayBuffer()),
-    fetch('/worlds/cement/print.bin').then((r) => new Response(r.body!.pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),
+    fetch(file('/worlds/cement/palm.bin')).then((r) => r.arrayBuffer()),
+    fetch(file('/worlds/cement/print.bin')).then((r) => new Response(r.body!.pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()),
   ].map((b) => b.then((v) => new Uint8Array(v))))
   const stamps = makeStamps(palm, print)
   const waiting = new Map<number, (r: any) => void>()

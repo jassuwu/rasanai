@@ -2,6 +2,7 @@ import type { Vector3 } from 'three/webgpu'
 import { audio, type Voice } from '@core/audio'
 import { clamp, damp, lerp, random, smooth } from '@core/feel'
 import { samples } from '@core/samples.gen'
+import { file } from '@core/files'
 
 /**
  * The rub is two tapes the hand plays by moving: thousands of small fibre releases, and real cloth with its own swells
@@ -126,7 +127,7 @@ function* wireless(): Generator<void, AudioBuffer> {
 
 /** Three recordings of cloth, end to end, with the recordist's own gestures levelled off: what is left is the material. */
 async function clothTape() {
-  const parts = await Promise.all(['fabric-rub-03', 'fabric-rub-04', 'fabric-rub-05'].map(async (n) => (await ctx.decodeAudioData(await (await fetch(samples[n].url)).arrayBuffer())).getChannelData(0)))
+  const parts = await Promise.all(['fabric-rub-03', 'fabric-rub-04', 'fabric-rub-05'].map(async (n) => (await ctx.decodeAudioData(await (await fetch(file(samples[n].url))).arrayBuffer())).getChannelData(0)))
   const lap = Math.floor(rate * 0.12), trim = Math.floor(rate * 0.12)
   const cut = parts.map((d) => d.subarray(trim, d.length - trim * 2))
   const b = ctx.createBuffer(1, cut.reduce((n, d) => n + d.length - lap, 0), rate), out = b.getChannelData(0)

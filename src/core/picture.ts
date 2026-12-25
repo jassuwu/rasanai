@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { file } from './files.ts'
 
 /**
  * Loads a picture as a texture and has it unpacked while the world is still being built.
@@ -8,7 +9,15 @@ import * as THREE from 'three/webgpu'
  * background, and stage.ready() waits for the last of them before it sends anything.
  */
 export async function picture(url: string): Promise<THREE.Texture> {
-  const t = await new THREE.TextureLoader().loadAsync(url)
+  let from = file(url)
+  if (await able()) {
+    // Fetched by hand, so that unpacking has it in memory. Asking for the same address again would download it twice in Safari.
+    from = THREE.DefaultLoadingManager.resolveURL(from)
+    const r = await fetch(from)
+    if (!r.ok) throw new Error(`no picture at ${from}`)
+    from = URL.createObjectURL(await r.blob())
+  }
+  const t = await new THREE.TextureLoader().loadAsync(from)
   await unpack(t)
   return t
 }
@@ -49,9 +58,11 @@ function next() {
 
 async function open(source: THREE.Texture['source']) {
   const image = source.data as HTMLImageElement
-  // It has just been loaded, so this comes out of the browser's cache.
-  const file = await (await fetch(image.currentSrc || image.src, { cache: 'force-cache' })).blob()
-  const big = await createImageBitmap(file, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
+  // It is in memory already, or has just been loaded and comes out of the browser's cache.
+  const from = image.currentSrc || image.src
+  const blob = await (await fetch(from, { cache: 'force-cache' })).blob()
+  if (from.startsWith('blob:')) URL.revokeObjectURL(from)
+  const big = await createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
   // Somebody may have put a picture of their own in its place.
   if (source.data !== image) return big.close()
   ;(source as any).data = big

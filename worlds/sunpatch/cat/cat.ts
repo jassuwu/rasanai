@@ -6,6 +6,7 @@ import type { Stage } from '@core/stage'
 import { light } from '../sun.ts'
 import { EARS, EAR_ROOT, earPoint } from './ears.ts'
 import { CAPSULES, bones, hairMaterial, strands, touch, type Coat } from './fur.ts'
+import { file } from '@core/files'
 
 type V = [number, number, number]
 const EYE: V = [0.0182, 0.0042, 0.0318]
@@ -41,7 +42,7 @@ export interface Visitor {
 interface Body { group: THREE.Group; hit: THREE.Mesh; rig: ReturnType<typeof bones>; run: ((d: number) => void) | null; shade: (first: boolean) => void; ears: THREE.Group[]; lids: [THREE.Object3D, THREE.Object3D][]; eyes: THREE.Object3D[]; face: THREE.Group; head: THREE.Vector3; pupil: any }
 
 async function load(name: Pose) {
-  const buf = await (await fetch(`/worlds/sunpatch/${name}.bin`)).arrayBuffer()
+  const buf = await (await fetch(file(`/worlds/sunpatch/${name}.bin`))).arrayBuffer()
   const size = new Uint32Array(buf, 0, 1)[0]
   const h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, size)))
   let o = 4 + size

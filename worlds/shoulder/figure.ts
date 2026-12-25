@@ -3,6 +3,7 @@ import { abs, attribute, cross, exp, float, fract, max, mix, mx_noise_float, nor
 import { family, its, itsPicture } from './family.ts'
 import { cloth } from './unpack.ts'
 import { LIMBS, type Body, type Joint } from './pose.ts'
+import { file } from '@core/files'
 
 /**
  * Two dozen joints and the clothes hanging on them. Joints are moved as points; every limb is the shortest turn that
@@ -89,7 +90,7 @@ function twist(f: Figure, dir: THREE.Vector3, rest: THREE.Vector3) {
 }
 
 export async function garment(url: string): Promise<THREE.BufferGeometry> {
-  const b = await (await fetch(url)).arrayBuffer()
+  const b = await (await fetch(file(url))).arrayBuffer()
   const u = new Uint32Array(b, 0, 2), f = new Float32Array(b, 8, 6)
   const n = u[0], nt = u[1]
   let o = 32

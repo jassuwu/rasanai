@@ -6,6 +6,7 @@ import { fixedClock } from '@core/stage'
 import { everything, FLOORS, type Floor, type Raw } from './bake.ts'
 import type { Body } from './body.ts'
 import type { Place } from './place.ts'
+import { file } from '@core/files'
 
 const r = random('stair-live')
 /** The house is up and the feet are down, so that when the house stops you notice. */
@@ -67,7 +68,7 @@ export async function sound() {
   // Real feet over the made ones: the knock is ours and lands on time, the skin and the grit are somebody's.
   // They arrive when they arrive: nobody should wait at the door because a speaker is broken.
   const take = async (url: string): Promise<Take> => {
-    const b = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer())
+    const b = await ctx.decodeAudioData(await (await fetch(file(url))).arrayBuffer())
     const x = b.getChannelData(0)
     let top = 0, on = 0
     for (let j = 0; j < x.length; j++) top = Math.max(top, Math.abs(x[j]))

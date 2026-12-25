@@ -6,6 +6,7 @@ import {
   positionLocal, positionWorld, screenSize, sin, smoothstep, uniform, uv, varying, vec2, vec3, vec4,
 } from 'three/tsl'
 import { power } from './light.ts'
+import { file } from '@core/files'
 
 const LAT = 13.08 * Math.PI / 180
 const SIDEREAL = 8.9 * Math.PI / 12
@@ -54,7 +55,7 @@ export async function sky(uTime: any) {
   group.add(ball)
 
   // --- the stars
-  const raw = await (await fetch('/worlds/powercut/stars.bin')).arrayBuffer()
+  const raw = await (await fetch(file('/worlds/powercut/stars.bin'))).arrayBuffer()
   const view = new DataView(raw)
   const all = raw.byteLength / 8
   const dirs: number[] = [], look: number[] = []

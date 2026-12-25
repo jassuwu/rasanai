@@ -10,6 +10,7 @@
     "build": "bun src/hub/bake.ts && vite build",
     "start": "NODE_ENV=production bun src/server/index.ts",
     "rooms:deploy": "bunx wrangler@4.177.0 deploy",
+    "files:deploy": "bun run build && bun tools/files.ts && bunx wrangler@4.177.0 deploy -c wrangler.files.jsonc",
     "check": "tsc --noEmit",
     "test": "bun test src/server",
     "shot": "bun tools/shot.ts"

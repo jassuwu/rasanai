@@ -2,6 +2,7 @@ import type * as THREE from 'three/webgpu'
 import { audio, type Voice } from '@core/audio'
 import { clamp, lerp, random, smooth } from '@core/feel'
 import { samples } from '@core/samples.gen'
+import { file } from '@core/files'
 
 const { ctx } = audio
 const rnd = random('ears')
@@ -35,7 +36,7 @@ const realPour = (async () => {
   const from = 0.35, length = 3.6, fold = 0.3
   const s = samples['pour-water-01']
   if (!s) return null
-  const b = await ctx.decodeAudioData(await (await fetch(s.url)).arrayBuffer())
+  const b = await ctx.decodeAudioData(await (await fetch(file(s.url))).arrayBuffer())
   const n = Math.floor(length * rate), f = Math.floor(fold * rate), d = b.getChannelData(0), at = Math.floor(from * rate)
   const out = ctx.createBuffer(1, n, rate), x = out.getChannelData(0)
   let sum = 0

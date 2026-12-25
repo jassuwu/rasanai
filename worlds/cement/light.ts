@@ -4,6 +4,7 @@ import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { clamp, drift } from '@core/feel'
 import type { Stage } from '@core/stage'
 import { canopyBytes } from './canopy.ts'
+import { file } from '@core/files'
 
 /** The day, by the hour: one motivated light at a time. Azimuth 0 is straight down the street, positive to the road side. */
 interface Hour { h: number; az: number; el: number; sun: string; power: number; sky: number; leaf: number; exposure: number; lamp: number; haze: string; warmth: number }
@@ -23,7 +24,7 @@ const DAY: Hour[] = [
 const SKIES: [number, string][] = [[4.1, 'qwantani_night_puresky'], [6.4, 'qwantani_dawn_puresky'], [16.4, 'kloofendal_43d_clear_puresky'], [18.9, 'qwantani_sunset_puresky'], [25, 'qwantani_night_puresky']]
 /** Small copies of the library's skies: here they are only seen in pieces, between leaves. */
 async function hdri(id: string) {
-  const t = await new HDRLoader().loadAsync(`/worlds/cement/${id}.hdr`)
+  const t = await new HDRLoader().loadAsync(file(`/worlds/cement/${id}.hdr`))
   t.mapping = THREE.EquirectangularReflectionMapping
   t.name = id
   // A clear sky alone turns every wet thing navy. Under trees, between walls, a good part of it comes off greyer things.

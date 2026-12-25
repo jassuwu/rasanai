@@ -14,8 +14,9 @@ import { cinema, rooms, type Room } from './rooms.ts'
 import { sill } from './sill.ts'
 import { sound } from './sound.ts'
 import { sky, street } from './street.ts'
+import { file } from '@core/files'
 
-const picture = (url: string, colour = false) => new THREE.TextureLoader().loadAsync(url).then((t) => {
+const picture = (url: string, colour = false) => new THREE.TextureLoader().loadAsync(file(url)).then((t) => {
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.anisotropy = 8
   if (colour) t.colorSpace = THREE.SRGBColorSpace

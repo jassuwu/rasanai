@@ -1,3 +1,4 @@
+import { file } from '@core/files'
 import { late } from './late.ts'
 import { bySlug, manifest, visited, worlds, type World } from './worlds.ts'
 
@@ -145,13 +146,13 @@ export function page() {
       worlds.forEach((w, i) => {
         const a = links.get(w.slug)
         if (!a || !w.poster) return
-        a.style.setProperty('--pane', `url(/hub/windows.webp?${manifest.version})`)
+        a.style.setProperty('--pane', `url(${file('/hub/windows.webp?' + manifest.version)})`)
         a.style.setProperty('--x', (i % 6) * 20 + '%')
         a.style.setProperty('--y', Math.floor(i / 6) * (100 / 3) + '%')
       })
       late((w, url) => {
         const a = links.get(w.slug)
-        for (const [k, v] of [['--pane', `url(${url})`], ['--fit', 'cover'], ['--x', '50%'], ['--y', '50%']]) a?.style.setProperty(k, v)
+        for (const [k, v] of [['--pane', `url(${file(url)})`], ['--fit', 'cover'], ['--x', '50%'], ['--y', '50%']]) a?.style.setProperty(k, v)
       })
       const all = [...links.values()]
       let near: HTMLElement | null = null

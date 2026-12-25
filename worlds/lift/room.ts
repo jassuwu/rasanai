@@ -1,11 +1,12 @@
 import * as THREE from 'three/webgpu'
+import { file } from '@core/files'
 
 /** The empty car as the walls and the lamps' light see it, photographed once by `_study/bake.ts`. Six faces, shared exponent. */
 export const FACE = 128
 const N = FACE * FACE
 
 export async function room() {
-  const packed = new Uint32Array(await (await fetch(import.meta.env.BASE_URL + 'worlds/lift/car.bin')).arrayBuffer())
+  const packed = new Uint32Array(await (await fetch(file(import.meta.env.BASE_URL + 'worlds/lift/car.bin'))).arrayBuffer())
   if (packed.length !== N * 6) throw new Error('lift: car.bin is not a photograph of a car')
   const half = THREE.DataUtils.toHalfFloat, one = half(1)
   const faces = Array.from({ length: 6 }, (_, f) => {

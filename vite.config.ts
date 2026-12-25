@@ -12,7 +12,7 @@ const worlds = readdirSync(resolve(root, 'worlds'), { withFileTypes: true })
 
 export default defineConfig({
   appType: 'mpa',
-  plugins: [ship('https://rasanai.jass.gg')],
+  plugins: [ship({ site: 'https://rasanai.jass.gg', files: process.env.FILES })],
   resolve: { alias: { '@core': resolve(root, 'src/core') } },
   server: {
     port: 5222,

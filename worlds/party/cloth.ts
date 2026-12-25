@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { normalMap } from 'three/tsl'
+import { file } from '@core/files'
 import { mesh, slab, put, lathe, profile, merge } from './geo'
 import { attribute, noiseAt, plain, texture, uv, vec2, type N } from './mats'
 import { BATH, ROOM } from './plan'
@@ -9,8 +10,8 @@ import { BATH, ROOM } from './plan'
 const WEAVES = ['denim', 'wool', 'cord', 'fleece', 'leather', 'terry', 'jersey'] as const
 /** Seven real cloths in one stack of small pictures. Which one, how fine and what dye are written on the corners. */
 async function weaves() {
-  const load = async (file: string, space: THREE.ColorSpace) => {
-    const im = await new THREE.ImageLoader().loadAsync(`${import.meta.env.BASE_URL}worlds/party/${file}`), S = im.width, c = document.createElement('canvas'); c.width = S; c.height = im.height
+  const load = async (name: string, space: THREE.ColorSpace) => {
+    const im = await new THREE.ImageLoader().loadAsync(file(`${import.meta.env.BASE_URL}worlds/party/${name}`)), S = im.width, c = document.createElement('canvas'); c.width = S; c.height = im.height
     const g = c.getContext('2d', { willReadFrequently: true })!; g.drawImage(im, 0, 0)
     const t = new THREE.DataArrayTexture(new Uint8Array(g.getImageData(0, 0, S, im.height).data.buffer), S, S, WEAVES.length)
     t.format = THREE.RGBAFormat; t.colorSpace = space; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true
@@ -63,7 +64,7 @@ const place = (x: number, y: number, z: number, ry = 0) => new THREE.Matrix4().m
 
 /** Coats, a towel and a dressing gown that were really dropped and really hung, once, and then written down. */
 export async function cloth(radiatorTop: number, radiatorZ: number) {
-  const [b, m] = await Promise.all([fetch(`${import.meta.env.BASE_URL}worlds/party/cloth.bin`).then((r) => r.arrayBuffer()), weaves()])
+  const [b, m] = await Promise.all([fetch(file(`${import.meta.env.BASE_URL}worlds/party/cloth.bin`)).then((r) => r.arrayBuffer()), weaves()])
   const size = new DataView(b).getUint32(0, true)
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, size))) as { name: string; n: number; t: number; at: number; lo: number[]; hi: number[]; uv: number[] }[]
   const geo = new Map<string, THREE.BufferGeometry>()

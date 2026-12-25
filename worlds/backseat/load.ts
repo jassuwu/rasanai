@@ -1,11 +1,12 @@
 import * as THREE from 'three/webgpu'
+import { file } from '@core/files'
 
 interface Part { v: number; i: number; wide: boolean; position: number; normal: number; uv: number; index: number; light: number[]; shift: number[] }
 interface Head { meshes: Record<string, Part>; grid: { dim: number[]; lo: number[]; hi: number[]; at: number } }
 
 /** The car, sculpted and lit offline by bake/. Each part carries how much of each window it sees. */
 export async function openCar(url: string) {
-  const buf = await (await fetch(url)).arrayBuffer()
+  const buf = await (await fetch(file(url))).arrayBuffer()
   const n = new Uint32Array(buf, 0, 1)[0]
   const head: Head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)))
   const base = 4 + n
