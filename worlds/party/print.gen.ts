@@ -1,0 +1,3 @@
+/** Where each sticker and label sits on print.webp, in eighths. */
+export const PRINT = {"landing":[0,0,2,1],"orange":[2,0,1,1],"smile":[3,0,1,1],"hello":[4,0,2,1],"late":[6,0,1,1],"plug":[7,0,1,1],"note":[0,1,2,1],"jiggle":[2,1,2,1],"cat":[4,1,1,1],"soup":[5,1,1,1],"strip":[6,1,2,1],"star":[0,2,1,1],"tide":[1,2,1,1],"eye":[2,2,1,1],"tour":[3,2,1,1],"phone":[4,2,2,1],"ghost":[6,2,1,1],"half":[7,2,1,1],"moss":[0,3,1,2],"honcho":[1,3,1,2],"coco":[2,3,1,2],"plain":[3,3,1,2],"mint":[4,3,1,2],"baby":[5,3,1,2],"soapy":[6,3,1,2],"rose":[7,3,1,2],"paste":[0,5,2,1],"candle":[2,5,2,1],"loo":[4,5,2,1],"bus":[6,5,2,1],"poster":[0,6,2,2],"blank":[2,6,1,1]} as const satisfies Record<string, readonly [number, number, number, number]>
+export type Print = keyof typeof PRINT
