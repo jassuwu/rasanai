@@ -5,6 +5,7 @@ import { manifest, worlds, type World } from '../worlds.ts'
 import { litBy, swaying } from './dressing.ts'
 import { uEye, type Glow } from './light.ts'
 import type { Layout, Opening } from './layout.ts'
+import { file } from '@core/files'
 
 const COLS = 6, ROWS = 4, TW = 384, TH = 240
 
@@ -137,9 +138,7 @@ export function rooms(L: Layout, light: Glow, eye: THREE.Vector3, uTime: any, re
   }
   const ready = (async () => {
     if (!Object.values(manifest.worlds).some((w) => w.poster)) return
-    const img = new Image()
-    img.src = '/hub/windows.webp?' + manifest.version
-    await img.decode()
+    const img = await photo('/hub/windows.webp?' + manifest.version)
     for (const r of list) {
       if (!r.world.poster) continue
       const s = slot(r.world.slug)
@@ -155,9 +154,7 @@ export function rooms(L: Layout, light: Glow, eye: THREE.Vector3, uTime: any, re
   async function take(slug: string, url: string) {
     const r = list.find((q) => q.world.slug === slug)
     if (!r) return
-    const img = new Image()
-    img.src = url
-    await img.decode()
+    const img = await photo(url)
     const s = slot(slug)
     const k = Math.max(TW / img.naturalWidth, TH / img.naturalHeight), w = TW / k, h = TH / k
     c.imageSmoothingQuality = 'high'
@@ -397,6 +394,26 @@ function visitLamps(light: Glow) {
   return group
 }
 
+/** Without these every window is dark, so what is missing on the other host is looked for beside the page. */
+async function photo(url: string) {
+  const img = new Image()
+  img.crossOrigin = 'anonymous'
+  img.src = file(url)
+  await img.decode().catch(() => { img.src = url; return img.decode() })
+  return img
+}
+
+const clips = new Map<string, Promise<string>>()
+/** A loop is fetched whole and played from memory. Safari only plays a file its host will cut into pieces, and not every host does. */
+function clip(slug: string): Promise<string> {
+  let p = clips.get(slug)
+  if (!p) {
+    p = fetch(file(`/worlds/${slug}/loop.mp4`)).then((r) => { if (!r.ok) throw new Error('no loop for ' + slug); return r.blob() }).then((b) => URL.createObjectURL(b))
+    clips.set(slug, p)
+  }
+  return p
+}
+
 /** Moving pictures for the few windows that are being looked at. Everything else is a still. */
 export function cinema(uGain: any, sheet: { atlas: THREE.Texture; tile: (slug: string) => [number, number, number, number] }, size = 4) {
   const group = new THREE.Group()
@@ -455,9 +472,12 @@ export function cinema(uGain: any, sheet: { atlas: THREE.Texture; tile: (slug: s
     /** `seconds` from now somebody will stand right in front of it. If it goes dark now and then, not at that moment. */
     meet(r: Room, seconds: number) {
       const q = reels.find((q) => q.room === r), at = manifest.worlds[r.world.slug]?.at
-      if (!q || at === undefined || !q.video.duration) return
-      const d = q.video.duration
-      q.video.currentTime = (((at - seconds) % d) + d) % d
+      if (!q || at === undefined) return
+      const then = performance.now() + seconds * 1000
+      const wind = () => { const d = q.video.duration; if (q.room === r) q.video.currentTime = (((at - (then - performance.now()) / 1000) % d) + d) % d }
+      // Its film may still be on the way.
+      if (q.video.readyState) wind()
+      else q.video.addEventListener('loadedmetadata', wind, { once: true })
     },
     on: () => reels.filter((q) => q.room && q.fade.value > 0.5).map((q) => q.room!.o),
     /** The windows that should be moving now, most important first. */
@@ -468,15 +488,17 @@ export function cinema(uGain: any, sheet: { atlas: THREE.Texture; tile: (slug: s
         if (reels.some((q) => q.room === r)) continue
         const free = reels.find((q) => !q.room) ?? reels.filter((q) => q.want === 0 && q.fade.value < 0.02)[0]
         if (!free) continue
-        free.room = r; free.want = 1; free.playing = false
+        free.room = r; free.want = 1; free.playing = false; free.fade.value = 0
+        // The film of the last window stops here. Left on, it would come up in this one when it loops or is wound.
+        free.video.pause(); free.video.removeAttribute('src'); free.video.load()
         free.tile.value.set(...sheet.tile(r.world.slug))
         free.k.value = r.k
         const [x0, y0, x1, y1] = r.cut
         free.cut.value.set(x0, y0, x1, y1)
         free.mesh.position.set(r.at.x + ((x0 + x1) / 2 - 0.5) * r.w, r.at.y + ((y0 + y1) / 2 - 0.5) * r.h, r.at.z + 0.012)
         free.mesh.scale.set(r.w * (x1 - x0), r.h * (y1 - y0), 1)
-        free.video.src = `/worlds/${r.world.slug}/loop.mp4`
-        free.video.play().catch(() => {})
+        const slug = r.world.slug
+        clip(slug).then((src) => { if (free.room === r) { free.video.src = src; free.video.play().catch(() => {}) } }, () => { failed.add(slug); if (free.room === r) free.want = 0 })
       }
     },
     update(dt: number, frame: number) {
