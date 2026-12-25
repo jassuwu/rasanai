@@ -1,0 +1,318 @@
+# Set dressing credits
+
+All from Poly Haven (https://polyhaven.com), licence CC0 1.0 (https://polyhaven.com/license).
+Files in public/lib are converted copies: glTF to GLB with WebP textures, JPG maps to WebP, HDR unchanged.
+
+- model [ArmChair_01](https://polyhaven.com/a/ArmChair_01) Arm Chair 01
+- model [Camera_01](https://polyhaven.com/a/Camera_01) Camera 01
+- model [Chandelier_01](https://polyhaven.com/a/Chandelier_01) Chandelier 01
+- model [ClassicConsole_01](https://polyhaven.com/a/ClassicConsole_01) Classic Console 01
+- model [ClassicNightstand_01](https://polyhaven.com/a/ClassicNightstand_01) Classic Nightstand 01
+- model [CoffeeCart_01](https://polyhaven.com/a/CoffeeCart_01) Coffee Cart 01
+- model [CoffeeTable_01](https://polyhaven.com/a/CoffeeTable_01) Coffee Table 01
+- model [GothicBed_01](https://polyhaven.com/a/GothicBed_01) Gothic Bed 01
+- model [Lantern_01](https://polyhaven.com/a/Lantern_01) Lantern 01
+- model [Ottoman_01](https://polyhaven.com/a/Ottoman_01) Ottoman 01
+- model [Rockingchair_01](https://polyhaven.com/a/Rockingchair_01) Rockingchair 01
+- model [SchoolChair_01](https://polyhaven.com/a/SchoolChair_01) School Chair 01
+- model [SchoolDesk_01](https://polyhaven.com/a/SchoolDesk_01) School Desk 01
+- model [Sofa_01](https://polyhaven.com/a/Sofa_01) Sofa 01
+- model [Television_01](https://polyhaven.com/a/Television_01) Television 01
+- model [Ukulele_01](https://polyhaven.com/a/Ukulele_01) Ukulele 01
+- model [WetFloorSign_01](https://polyhaven.com/a/WetFloorSign_01) Wet Floor Sign 01
+- model [WoodenTable_02](https://polyhaven.com/a/WoodenTable_02) Wooden Table 02
+- model [alarm_clock_01](https://polyhaven.com/a/alarm_clock_01) Alarm Clock 01
+- model [anthurium_botany_01](https://polyhaven.com/a/anthurium_botany_01) Anthurium Botany 01
+- model [bananas](https://polyhaven.com/a/bananas) Bananas
+- model [binder_notebook](https://polyhaven.com/a/binder_notebook) Binder Notebook
+- model [bleach_bottle](https://polyhaven.com/a/bleach_bottle) Bleach Bottle
+- model [book_encyclopedia_set_01](https://polyhaven.com/a/book_encyclopedia_set_01) Book Encyclopedia Set 01
+- model [boombox](https://polyhaven.com/a/boombox) Boombox
+- model [boulder_01](https://polyhaven.com/a/boulder_01) Boulder 01
+- model [brass_candleholders](https://polyhaven.com/a/brass_candleholders) Brass Candleholders
+- model [brass_diya_lantern](https://polyhaven.com/a/brass_diya_lantern) Brass Diya Lantern
+- model [brass_goblets](https://polyhaven.com/a/brass_goblets) Brass Goblets
+- model [brass_pan_01](https://polyhaven.com/a/brass_pan_01) Brass Pan 01
+- model [brass_pot_01](https://polyhaven.com/a/brass_pot_01) Brass Pot 01
+- model [brass_pot_02](https://polyhaven.com/a/brass_pot_02) Brass Pot 02
+- model [brass_vase_01](https://polyhaven.com/a/brass_vase_01) Brass Vase 01
+- model [caged_hanging_light](https://polyhaven.com/a/caged_hanging_light) Caged Hanging Light
+- model [calathea_orbifolia_01](https://polyhaven.com/a/calathea_orbifolia_01) Calathea Orbifolia 01
+- model [can_rusted](https://polyhaven.com/a/can_rusted) Can Rusted
+- model [cardboard_box_01](https://polyhaven.com/a/cardboard_box_01) Cardboard Box 01
+- model [carrot_cake](https://polyhaven.com/a/carrot_cake) Carrot Cake
+- model [carved_wooden_elephant](https://polyhaven.com/a/carved_wooden_elephant) Carved Wooden Elephant
+- model [cassette_player](https://polyhaven.com/a/cassette_player) Cassette Player
+- model [ceiling_fan](https://polyhaven.com/a/ceiling_fan) Ceiling Fan
+- model [cement_bag](https://polyhaven.com/a/cement_bag) Cement Bag
+- model [ceramic_vase_01](https://polyhaven.com/a/ceramic_vase_01) Ceramic Vase 01
+- model [chess_set](https://polyhaven.com/a/chess_set) Chess Set
+- model [classic_laptop](https://polyhaven.com/a/classic_laptop) Classic Laptop
+- model [clipboard](https://polyhaven.com/a/clipboard) Clipboard
+- model [concrete_cat_statue](https://polyhaven.com/a/concrete_cat_statue) Concrete Cat Statue
+- model [concrete_road_barrier](https://polyhaven.com/a/concrete_road_barrier) Concrete Road Barrier
+- model [covered_car](https://polyhaven.com/a/covered_car) Covered Car
+- model [croissant](https://polyhaven.com/a/croissant) Croissant
+- model [dandelion_01](https://polyhaven.com/a/dandelion_01) Dandelion 01
+- model [dead_tree_trunk](https://polyhaven.com/a/dead_tree_trunk) Dead Tree Trunk
+- model [desk_lamp_arm_01](https://polyhaven.com/a/desk_lamp_arm_01) Desk Lamp Arm 01
+- model [dining_chair_02](https://polyhaven.com/a/dining_chair_02) Dining Chair 02
+- model [dining_table](https://polyhaven.com/a/dining_table) Dining Table
+- model [dustpan](https://polyhaven.com/a/dustpan) Dustpan
+- model [dutch_ship_medium](https://polyhaven.com/a/dutch_ship_medium) Dutch Ship Medium
+- model [electric_stove](https://polyhaven.com/a/electric_stove) Electric Stove
+- model [exterior_aircon_unit](https://polyhaven.com/a/exterior_aircon_unit) Exterior Aircon Unit
+- model [fancy_picture_frame_01](https://polyhaven.com/a/fancy_picture_frame_01) Fancy Picture Frame 01
+- model [fern_02](https://polyhaven.com/a/fern_02) Fern 02
+- model [fir_sapling](https://polyhaven.com/a/fir_sapling) Fir Sapling
+- model [fir_sapling_medium](https://polyhaven.com/a/fir_sapling_medium) Fir Sapling Medium
+- model [fire_hydrant](https://polyhaven.com/a/fire_hydrant) Fire Hydrant
+- model [food_apple_01](https://polyhaven.com/a/food_apple_01) Food Apple 01
+- model [food_ginger_01](https://polyhaven.com/a/food_ginger_01) Food Ginger 01
+- model [food_lime_01](https://polyhaven.com/a/food_lime_01) Food Lime 01
+- model [football](https://polyhaven.com/a/football) Football
+- model [gamepad](https://polyhaven.com/a/gamepad) Gamepad
+- model [garden_hose_wall_mounted_01](https://polyhaven.com/a/garden_hose_wall_mounted_01) Garden Hose Wall Mounted 01
+- model [grass_bermuda_01](https://polyhaven.com/a/grass_bermuda_01) Grass Bermuda 01
+- model [grass_medium_01](https://polyhaven.com/a/grass_medium_01) Grass Medium 01
+- model [hand_truck](https://polyhaven.com/a/hand_truck) Hand Truck
+- model [hanging_industrial_lamp](https://polyhaven.com/a/hanging_industrial_lamp) Hanging Industrial Lamp
+- model [hanging_picture_frame_01](https://polyhaven.com/a/hanging_picture_frame_01) Hanging Picture Frame 01
+- model [horse_statue_01](https://polyhaven.com/a/horse_statue_01) Horse Statue 01
+- model [industrial_wall_lamp](https://polyhaven.com/a/industrial_wall_lamp) Industrial Wall Lamp
+- model [island_tree_02](https://polyhaven.com/a/island_tree_02) Island Tree 02
+- model [jacaranda_tree](https://polyhaven.com/a/jacaranda_tree) Jacaranda Tree
+- model [jug_01](https://polyhaven.com/a/jug_01) Jug 01
+- model [korean_public_payphone_01](https://polyhaven.com/a/korean_public_payphone_01) Korean Public Payphone 01
+- model [large_iron_gate](https://polyhaven.com/a/large_iron_gate) Large Iron Gate
+- model [lemon](https://polyhaven.com/a/lemon) Lemon
+- model [lightbulb_01](https://polyhaven.com/a/lightbulb_01) Lightbulb 01
+- model [magnifying_glass_01](https://polyhaven.com/a/magnifying_glass_01) Magnifying Glass 01
+- model [mantel_clock_01](https://polyhaven.com/a/mantel_clock_01) Mantel Clock 01
+- model [marble_bust_01](https://polyhaven.com/a/marble_bust_01) Marble Bust 01
+- model [metal_jerrycan](https://polyhaven.com/a/metal_jerrycan) Metal Jerrycan
+- model [metal_stool_01](https://polyhaven.com/a/metal_stool_01) Metal Stool 01
+- model [metal_stool_02](https://polyhaven.com/a/metal_stool_02) Metal Stool 02
+- model [metal_trash_can](https://polyhaven.com/a/metal_trash_can) Metal Trash Can
+- model [mid_century_lounge_chair](https://polyhaven.com/a/mid_century_lounge_chair) Mid Century Lounge Chair
+- model [modern_ceiling_lamp_01](https://polyhaven.com/a/modern_ceiling_lamp_01) Modern Ceiling Lamp 01
+- model [modular_chainlink_fence](https://polyhaven.com/a/modular_chainlink_fence) Modular Chainlink Fence
+- model [modular_electric_cables](https://polyhaven.com/a/modular_electric_cables) Modular Electric Cables
+- model [modular_electricity_poles](https://polyhaven.com/a/modular_electricity_poles) Modular Electricity Poles
+- model [modular_fire_escape](https://polyhaven.com/a/modular_fire_escape) Modular Fire Escape
+- model [modular_metal_gutter](https://polyhaven.com/a/modular_metal_gutter) Modular Metal Gutter
+- model [modular_street_seating](https://polyhaven.com/a/modular_street_seating) Modular Street Seating
+- model [modular_urban_apartments_facade](https://polyhaven.com/a/modular_urban_apartments_facade) Modular Urban Apartments Facade
+- model [moss_01](https://polyhaven.com/a/moss_01) Moss 01
+- model [mounted_fluorescent_lights](https://polyhaven.com/a/mounted_fluorescent_lights) Mounted Fluorescent Lights
+- model [multi_cleaner_bottle](https://polyhaven.com/a/multi_cleaner_bottle) Multi Cleaner Bottle
+- model [nettle_plant](https://polyhaven.com/a/nettle_plant) Nettle Plant
+- model [office_notepads](https://polyhaven.com/a/office_notepads) Office Notepads
+- model [old_bed_frame](https://polyhaven.com/a/old_bed_frame) Old Bed Frame
+- model [old_tyre](https://polyhaven.com/a/old_tyre) Old Tyre
+- model [ornate_mirror_01](https://polyhaven.com/a/ornate_mirror_01) Ornate Mirror 01
+- model [outdoor_table_chair_set_01](https://polyhaven.com/a/outdoor_table_chair_set_01) Outdoor Table Chair Set 01
+- model [pachira_aquatica_01](https://polyhaven.com/a/pachira_aquatica_01) Pachira Aquatica 01
+- model [painted_wooden_bench](https://polyhaven.com/a/painted_wooden_bench) Painted Wooden Bench
+- model [painted_wooden_chair_01](https://polyhaven.com/a/painted_wooden_chair_01) Painted Wooden Chair 01
+- model [painted_wooden_nightstand](https://polyhaven.com/a/painted_wooden_nightstand) Painted Wooden Nightstand
+- model [painted_wooden_shelves](https://polyhaven.com/a/painted_wooden_shelves) Painted Wooden Shelves
+- model [painted_wooden_table](https://polyhaven.com/a/painted_wooden_table) Painted Wooden Table
+- model [periwinkle_plant](https://polyhaven.com/a/periwinkle_plant) Periwinkle Plant
+- model [pine_sapling_medium](https://polyhaven.com/a/pine_sapling_medium) Pine Sapling Medium
+- model [pine_sapling_small](https://polyhaven.com/a/pine_sapling_small) Pine Sapling Small
+- model [planter_box_01](https://polyhaven.com/a/planter_box_01) Planter Box 01
+- model [planter_pot_clay](https://polyhaven.com/a/planter_pot_clay) Planter Pot Clay
+- model [plastic_broom](https://polyhaven.com/a/plastic_broom) Plastic Broom
+- model [plastic_crate_01](https://polyhaven.com/a/plastic_crate_01) Plastic Crate 01
+- model [plastic_crate_02](https://polyhaven.com/a/plastic_crate_02) Plastic Crate 02
+- model [plastic_monobloc_chair_01](https://polyhaven.com/a/plastic_monobloc_chair_01) Plastic Monobloc Chair 01
+- model [plastic_thermos](https://polyhaven.com/a/plastic_thermos) Plastic Thermos
+- model [plunger](https://polyhaven.com/a/plunger) Plunger
+- model [pocket_watch](https://polyhaven.com/a/pocket_watch) Pocket Watch
+- model [portable_cassette_player](https://polyhaven.com/a/portable_cassette_player) Portable Cassette Player
+- model [pot_enamel_01](https://polyhaven.com/a/pot_enamel_01) Pot Enamel 01
+- model [potted_plant_01](https://polyhaven.com/a/potted_plant_01) Potted Plant 01
+- model [potted_plant_02](https://polyhaven.com/a/potted_plant_02) Potted Plant 02
+- model [potted_plant_04](https://polyhaven.com/a/potted_plant_04) Potted Plant 04
+- model [pull_chain_light_socket](https://polyhaven.com/a/pull_chain_light_socket) Pull Chain Light Socket
+- model [rock_moss_set_01](https://polyhaven.com/a/rock_moss_set_01) Rock Moss Set 01
+- model [rollershutter_door](https://polyhaven.com/a/rollershutter_door) Rollershutter Door
+- model [rollershutter_window_01](https://polyhaven.com/a/rollershutter_window_01) Rollershutter Window 01
+- model [round_spectacles](https://polyhaven.com/a/round_spectacles) Round Spectacles
+- model [round_wooden_table_01](https://polyhaven.com/a/round_wooden_table_01) Round Wooden Table 01
+- model [rubber_boots](https://polyhaven.com/a/rubber_boots) Rubber Boots
+- model [rubber_duck_toy](https://polyhaven.com/a/rubber_duck_toy) Rubber Duck Toy
+- model [searsia_lucida](https://polyhaven.com/a/searsia_lucida) Searsia Lucida
+- model [security_light](https://polyhaven.com/a/security_light) Security Light
+- model [shrub_01](https://polyhaven.com/a/shrub_01) Shrub 01
+- model [side_table_01](https://polyhaven.com/a/side_table_01) Side Table 01
+- model [side_table_tall_01](https://polyhaven.com/a/side_table_tall_01) Side Table Tall 01
+- model [small_lpg_tank](https://polyhaven.com/a/small_lpg_tank) Small Lpg Tank
+- model [sofa_02](https://polyhaven.com/a/sofa_02) Sofa 02
+- model [sofa_03](https://polyhaven.com/a/sofa_03) Sofa 03
+- model [standing_chalkboard_01](https://polyhaven.com/a/standing_chalkboard_01) Standing Chalkboard 01
+- model [standing_picture_frame_01](https://polyhaven.com/a/standing_picture_frame_01) Standing Picture Frame 01
+- model [stationery_supplies](https://polyhaven.com/a/stationery_supplies) Stationery Supplies
+- model [strawberry_chocolate_cake](https://polyhaven.com/a/strawberry_chocolate_cake) Strawberry Chocolate Cake
+- model [street_lamp_01](https://polyhaven.com/a/street_lamp_01) Street Lamp 01
+- model [street_lamp_02](https://polyhaven.com/a/street_lamp_02) Street Lamp 02
+- model [street_rat](https://polyhaven.com/a/street_rat) Street Rat
+- model [tea_set_01](https://polyhaven.com/a/tea_set_01) Tea Set 01
+- model [television_02](https://polyhaven.com/a/television_02) Television 02
+- model [throw_pillows_01](https://polyhaven.com/a/throw_pillows_01) Throw Pillows 01
+- model [trashbag](https://polyhaven.com/a/trashbag) Trashbag
+- model [treasure_chest](https://polyhaven.com/a/treasure_chest) Treasure Chest
+- model [tree_small_02](https://polyhaven.com/a/tree_small_02) Tree Small 02
+- model [tree_stump_01](https://polyhaven.com/a/tree_stump_01) Tree Stump 01
+- model [trowel_01](https://polyhaven.com/a/trowel_01) Trowel 01
+- model [utility_box_01](https://polyhaven.com/a/utility_box_01) Utility Box 01
+- model [vintage_cabinet_01](https://polyhaven.com/a/vintage_cabinet_01) Vintage Cabinet 01
+- model [vintage_day_bed](https://polyhaven.com/a/vintage_day_bed) Vintage Day Bed
+- model [vintage_electric_kettle](https://polyhaven.com/a/vintage_electric_kettle) Vintage Electric Kettle
+- model [vintage_grandfather_clock_01](https://polyhaven.com/a/vintage_grandfather_clock_01) Vintage Grandfather Clock 01
+- model [vintage_lighter](https://polyhaven.com/a/vintage_lighter) Vintage Lighter
+- model [vintage_oil_lamp](https://polyhaven.com/a/vintage_oil_lamp) Vintage Oil Lamp
+- model [vintage_radio_transceiver](https://polyhaven.com/a/vintage_radio_transceiver) Vintage Radio Transceiver
+- model [vintage_suitcase](https://polyhaven.com/a/vintage_suitcase) Vintage Suitcase
+- model [vintage_telephone_wall_clock](https://polyhaven.com/a/vintage_telephone_wall_clock) Vintage Telephone Wall Clock
+- model [wall_clock](https://polyhaven.com/a/wall_clock) Wall Clock
+- model [water_manhole_cover](https://polyhaven.com/a/water_manhole_cover) Water Manhole Cover
+- model [watering_can_metal_01](https://polyhaven.com/a/watering_can_metal_01) Watering Can Metal 01
+- model [wicker_basket_01](https://polyhaven.com/a/wicker_basket_01) Wicker Basket 01
+- model [wine_bottles_01](https://polyhaven.com/a/wine_bottles_01) Wine Bottles 01
+- model [wooden_bookshelf_worn](https://polyhaven.com/a/wooden_bookshelf_worn) Wooden Bookshelf Worn
+- model [wooden_bowl_01](https://polyhaven.com/a/wooden_bowl_01) Wooden Bowl 01
+- model [wooden_broom](https://polyhaven.com/a/wooden_broom) Wooden Broom
+- model [wooden_bucket_01](https://polyhaven.com/a/wooden_bucket_01) Wooden Bucket 01
+- model [wooden_candlestick](https://polyhaven.com/a/wooden_candlestick) Wooden Candlestick
+- model [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) Wooden Crate 01
+- model [wooden_cutting_board](https://polyhaven.com/a/wooden_cutting_board) Wooden Cutting Board
+- model [wooden_ladder](https://polyhaven.com/a/wooden_ladder) Wooden Ladder
+- model [wooden_lantern_01](https://polyhaven.com/a/wooden_lantern_01) Wooden Lantern 01
+- model [wooden_picnic_table](https://polyhaven.com/a/wooden_picnic_table) Wooden Picnic Table
+- model [wooden_spoon](https://polyhaven.com/a/wooden_spoon) Wooden Spoon
+- model [wooden_stool_01](https://polyhaven.com/a/wooden_stool_01) Wooden Stool 01
+- model [wooden_stool_02](https://polyhaven.com/a/wooden_stool_02) Wooden Stool 02
+- model [yellow_onion](https://polyhaven.com/a/yellow_onion) Yellow Onion
+- surface [asphalt_02](https://polyhaven.com/a/asphalt_02) Asphalt 02
+- surface [asphalt_04](https://polyhaven.com/a/asphalt_04) Asphalt 04
+- surface [bark_brown_02](https://polyhaven.com/a/bark_brown_02) Bark Brown 02
+- surface [beige_wall_001](https://polyhaven.com/a/beige_wall_001) Beige Wall 001
+- surface [blue_metal_plate](https://polyhaven.com/a/blue_metal_plate) Blue Metal Plate
+- surface [blue_painted_planks](https://polyhaven.com/a/blue_painted_planks) Blue Painted Planks
+- surface [brick_wall_001](https://polyhaven.com/a/brick_wall_001) Brick Wall 001
+- surface [brown_leather](https://polyhaven.com/a/brown_leather) Brown Leather
+- surface [brown_mud_02](https://polyhaven.com/a/brown_mud_02) Brown Mud 02
+- surface [brown_planks_03](https://polyhaven.com/a/brown_planks_03) Brown Planks 03
+- surface [clay_floor_001](https://polyhaven.com/a/clay_floor_001) Clay Floor 001
+- surface [cobblestone_01](https://polyhaven.com/a/cobblestone_01) Cobblestone 01
+- surface [cobblestone_floor_08](https://polyhaven.com/a/cobblestone_floor_08) Cobblestone Floor 08
+- surface [concrete_floor_02](https://polyhaven.com/a/concrete_floor_02) Concrete Floor 02
+- surface [concrete_floor_worn_001](https://polyhaven.com/a/concrete_floor_worn_001) Concrete Floor Worn 001
+- surface [concrete_pavement](https://polyhaven.com/a/concrete_pavement) Concrete Pavement
+- surface [corrugated_iron](https://polyhaven.com/a/corrugated_iron) Corrugated Iron
+- surface [corrugated_iron_02](https://polyhaven.com/a/corrugated_iron_02) Corrugated Iron 02
+- surface [cotton_jersey](https://polyhaven.com/a/cotton_jersey) Cotton Jersey
+- surface [curly_teddy_natural](https://polyhaven.com/a/curly_teddy_natural) Curly Teddy Natural
+- surface [damp_beach_sand](https://polyhaven.com/a/damp_beach_sand) Damp Beach Sand
+- surface [dark_paneled_wood](https://polyhaven.com/a/dark_paneled_wood) Dark Paneled Wood
+- surface [dark_wood](https://polyhaven.com/a/dark_wood) Dark Wood
+- surface [decrepit_wallpaper](https://polyhaven.com/a/decrepit_wallpaper) Decrepit Wallpaper
+- surface [denim_fabric_03](https://polyhaven.com/a/denim_fabric_03) Denim Fabric 03
+- surface [dirt_floor](https://polyhaven.com/a/dirt_floor) Dirt Floor
+- surface [dirty_carpet](https://polyhaven.com/a/dirty_carpet) Dirty Carpet
+- surface [distressed_painted_planks](https://polyhaven.com/a/distressed_painted_planks) Distressed Painted Planks
+- surface [fabric_leather_02](https://polyhaven.com/a/fabric_leather_02) Fabric Leather 02
+- surface [floor_tiles_06](https://polyhaven.com/a/floor_tiles_06) Floor Tiles 06
+- surface [floral_jacquard](https://polyhaven.com/a/floral_jacquard) Floral Jacquard
+- surface [forest_leaves_02](https://polyhaven.com/a/forest_leaves_02) Forest Leaves 02
+- surface [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01) Forest Ground 01
+- surface [ganges_river_pebbles](https://polyhaven.com/a/ganges_river_pebbles) Ganges River Pebbles
+- surface [gingham_check](https://polyhaven.com/a/gingham_check) Gingham Check
+- surface [granite_tile](https://polyhaven.com/a/granite_tile) Granite Tile
+- surface [granite_wall](https://polyhaven.com/a/granite_wall) Granite Wall
+- surface [gravel_ground_01](https://polyhaven.com/a/gravel_ground_01) Gravel Ground 01
+- surface [green_rough_planks](https://polyhaven.com/a/green_rough_planks) Green Rough Planks
+- surface [grey_plaster](https://polyhaven.com/a/grey_plaster) Grey Plaster
+- surface [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet) Herringbone Parquet
+- surface [hessian_230](https://polyhaven.com/a/hessian_230) Hessian 230
+- surface [interior_tiles](https://polyhaven.com/a/interior_tiles) Interior Tiles
+- surface [knitted_fleece](https://polyhaven.com/a/knitted_fleece) Knitted Fleece
+- surface [leafy_grass](https://polyhaven.com/a/leafy_grass) Leafy Grass
+- surface [leather_white](https://polyhaven.com/a/leather_white) Leather White
+- surface [long_white_tiles](https://polyhaven.com/a/long_white_tiles) Long White Tiles
+- surface [marble_01](https://polyhaven.com/a/marble_01) Marble 01
+- surface [marble_mosaic_tiles](https://polyhaven.com/a/marble_mosaic_tiles) Marble Mosaic Tiles
+- surface [metal_plate](https://polyhaven.com/a/metal_plate) Metal Plate
+- surface [oak_veneer_01](https://polyhaven.com/a/oak_veneer_01) Oak Veneer 01
+- surface [oak_veneer_05](https://polyhaven.com/a/oak_veneer_05) Oak Veneer 05
+- surface [old_wood_floor](https://polyhaven.com/a/old_wood_floor) Old Wood Floor
+- surface [old_wooden_floor_02](https://polyhaven.com/a/old_wooden_floor_02) Old Wooden Floor 02
+- surface [painted_metal_shutter](https://polyhaven.com/a/painted_metal_shutter) Painted Metal Shutter
+- surface [painted_plaster_wall](https://polyhaven.com/a/painted_plaster_wall) Painted Plaster Wall
+- surface [pavement_02](https://polyhaven.com/a/pavement_02) Pavement 02
+- surface [plywood](https://polyhaven.com/a/plywood) Plywood
+- surface [red_brick_03](https://polyhaven.com/a/red_brick_03) Red Brick 03
+- surface [red_laterite_soil_stones](https://polyhaven.com/a/red_laterite_soil_stones) Red Laterite Soil Stones
+- surface [red_mud_stones](https://polyhaven.com/a/red_mud_stones) Red Mud Stones
+- surface [red_plaster_weathered](https://polyhaven.com/a/red_plaster_weathered) Red Plaster Weathered
+- surface [ribbed_corduroy](https://polyhaven.com/a/ribbed_corduroy) Ribbed Corduroy
+- surface [rocks_ground_09](https://polyhaven.com/a/rocks_ground_09) Rocks Ground 09
+- surface [rough_linen](https://polyhaven.com/a/rough_linen) Rough Linen
+- surface [rounded_square_tiled_wall](https://polyhaven.com/a/rounded_square_tiled_wall) Rounded Square Tiled Wall
+- surface [rust_coarse_01](https://polyhaven.com/a/rust_coarse_01) Rust Coarse 01
+- surface [rusty_metal_02](https://polyhaven.com/a/rusty_metal_02) Rusty Metal 02
+- surface [smooth_concrete_floor](https://polyhaven.com/a/smooth_concrete_floor) Smooth Concrete Floor
+- surface [snow_01](https://polyhaven.com/a/snow_01) Snow 01
+- surface [snow_02](https://polyhaven.com/a/snow_02) Snow 02
+- surface [snow_03](https://polyhaven.com/a/snow_03) Snow 03
+- surface [snow_05](https://polyhaven.com/a/snow_05) Snow 05
+- surface [sparse_grass](https://polyhaven.com/a/sparse_grass) Sparse Grass
+- surface [terrazzo_tiles](https://polyhaven.com/a/terrazzo_tiles) Terrazzo Tiles
+- surface [velour_velvet](https://polyhaven.com/a/velour_velvet) Velour Velvet
+- surface [white_plaster_02](https://polyhaven.com/a/white_plaster_02) White Plaster 02
+- surface [white_rough_plaster](https://polyhaven.com/a/white_rough_plaster) White Rough Plaster
+- surface [wood_floor](https://polyhaven.com/a/wood_floor) Wood Floor
+- surface [wood_floor_worn](https://polyhaven.com/a/wood_floor_worn) Wood Floor Worn
+- surface [wood_table_001](https://polyhaven.com/a/wood_table_001) Wood Table 001
+- surface [wooden_panels](https://polyhaven.com/a/wooden_panels) Wooden Panels
+- surface [wool_boucle](https://polyhaven.com/a/wool_boucle) Wool Boucle
+- surface [yellow_plaster](https://polyhaven.com/a/yellow_plaster) Yellow Plaster
+- hdri [artist_workshop](https://polyhaven.com/a/artist_workshop) Artist Workshop
+- hdri [bathroom](https://polyhaven.com/a/bathroom) Bathroom
+- hdri [brown_photostudio_02](https://polyhaven.com/a/brown_photostudio_02) Brown Photostudio 02
+- hdri [cabin](https://polyhaven.com/a/cabin) Cabin
+- hdri [carpentry_shop_02](https://polyhaven.com/a/carpentry_shop_02) Carpentry Shop 02
+- hdri [cobblestone_street_night](https://polyhaven.com/a/cobblestone_street_night) Cobblestone Street Night
+- hdri [dikhololo_night](https://polyhaven.com/a/dikhololo_night) Dikhololo Night
+- hdri [empty_play_room](https://polyhaven.com/a/empty_play_room) Empty Play Room
+- hdri [empty_warehouse_01](https://polyhaven.com/a/empty_warehouse_01) Empty Warehouse 01
+- hdri [evening_field](https://polyhaven.com/a/evening_field) Evening Field
+- hdri [farm_sunset](https://polyhaven.com/a/farm_sunset) Farm Sunset
+- hdri [fireplace](https://polyhaven.com/a/fireplace) Fireplace
+- hdri [hansaplatz](https://polyhaven.com/a/hansaplatz) Hansaplatz
+- hdri [hotel_room](https://polyhaven.com/a/hotel_room) Hotel Room
+- hdri [kiara_1_dawn](https://polyhaven.com/a/kiara_1_dawn) Kiara 1 Dawn
+- hdri [kiara_interior](https://polyhaven.com/a/kiara_interior) Kiara Interior
+- hdri [kloofendal_43d_clear_puresky](https://polyhaven.com/a/kloofendal_43d_clear_puresky) Kloofendal 43d Clear (Pure Sky)
+- hdri [kloofendal_overcast_puresky](https://polyhaven.com/a/kloofendal_overcast_puresky) Kloofendal Overcast (Pure Sky)
+- hdri [lythwood_room](https://polyhaven.com/a/lythwood_room) Lythwood Room
+- hdri [modern_bathroom](https://polyhaven.com/a/modern_bathroom) Modern Bathroom
+- hdri [newman_cafeteria](https://polyhaven.com/a/newman_cafeteria) Newman Cafeteria
+- hdri [overcast_soil_puresky](https://polyhaven.com/a/overcast_soil_puresky) Overcast Soil (Pure Sky)
+- hdri [pine_attic](https://polyhaven.com/a/pine_attic) Pine Attic
+- hdri [qwantani_dawn_puresky](https://polyhaven.com/a/qwantani_dawn_puresky) Qwantani Dawn (Pure Sky)
+- hdri [qwantani_moonrise_puresky](https://polyhaven.com/a/qwantani_moonrise_puresky) Qwantani Moonrise (Pure Sky)
+- hdri [qwantani_night_puresky](https://polyhaven.com/a/qwantani_night_puresky) Qwantani Night (Pure Sky)
+- hdri [qwantani_sunset_puresky](https://polyhaven.com/a/qwantani_sunset_puresky) Qwantani Sunset (Pure Sky)
+- hdri [rooftop_night](https://polyhaven.com/a/rooftop_night) Rooftop Night
+- hdri [satara_night](https://polyhaven.com/a/satara_night) Satara Night
+- hdri [school_hall](https://polyhaven.com/a/school_hall) School Hall
+- hdri [shanghai_bund](https://polyhaven.com/a/shanghai_bund) Shanghai Bund
+- hdri [snow_field_puresky](https://polyhaven.com/a/snow_field_puresky) Snow Field (Pure Sky)
+- hdri [snowy_field](https://polyhaven.com/a/snowy_field) Snowy Field
+- hdri [studio_small_08](https://polyhaven.com/a/studio_small_08) Studio Small 08
+- hdri [suburban_garden](https://polyhaven.com/a/suburban_garden) Suburban Garden
+- hdri [vignaioli_night](https://polyhaven.com/a/vignaioli_night) Vignaioli Night
+- hdri [warm_restaurant_night](https://polyhaven.com/a/warm_restaurant_night) Warm Restaurant Night
