@@ -1,0 +1,6 @@
+import type { Shot } from '../../../tools/shot'
+/** Every different material in the scene, what makes it different, and who wears it. */
+export default async (s: Shot) => {
+  await s.begin(); await s.wait(1)
+  s.log(await s.eval(`(() => { const by = new Map(); window.__stage.stage.scene.traverse((o) => { if (!o.isMesh) return; for (const m of [o.material].flat()) { let e = by.get(m); if (!e) by.set(m, e = { n: 0, v: 0, who: new Set() }); e.n++; e.v += o.geometry.attributes.position?.count ?? 0; let p = o, w = ''; for (let i = 0; i < 4 && p; i++, p = p.parent) w = (p.name || p.type.slice(0, 3)) + '/' + w; e.who.add(w + (o.visible ? '' : '(hidden)') + (o.castShadow ? 'c' : '') + (o.receiveShadow ? 'r' : '')) } }); return [...by].map(([m, e]) => [m.type.replace('NodeMaterial', '').replace('Mesh', ''), m.name || '-', m.transparent ? 'see-through' : '', m.side === 2 ? 'two-sided' : '', m.clearcoat > 0 ? 'coat' : '', m.sheen > 0 ? 'sheen' : '', m.transmission > 0 ? 'transmission' : '', Object.keys(m).filter((k) => /Node$/.test(k) && m[k]).join(' '), ['map', 'normalMap', 'roughnessMap'].filter((k) => m[k]).join(' '), 'meshes ' + e.n, 'verts ' + e.v, [...e.who].slice(0, 2).join(' , ')].filter(Boolean).join(' | ')).join('\\n') })()`))
+}
