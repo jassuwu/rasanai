@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>rasanai</title>
+<meta name="description" content="Delightful tamil experiences. One old block of flats at night, twenty-two lit windows, and behind each one a small thing you know the feeling of.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="/favicon.svg">
+<style>
+html{background:#04060b;color-scheme:dark}
+.still{display:none}
+.dark:not(.back) .still{display:block;position:fixed;inset:0;z-index:-1;background:radial-gradient(circle,transparent 20vh,rgb(0 0 0/.05) 33vh,rgb(0 0 0/.15) 52vh,rgb(0 0 0/.25) 71vh,rgb(0 0 0/.3) 84vh),url(/hub/street.webp) 50% calc(81.3vh - .9883*var(--near,100vh))/auto calc(1.35*var(--near,100vh)) no-repeat}
+@media (max-aspect-ratio:95/100){.dark:not(.back) .still{background:url(/hub/street-tall.webp) 50% 0/100% auto no-repeat}}
+/* Coming home: the world you were in stays up until its window is ready to take it back. */
+@view-transition{navigation:auto}
+::view-transition{pointer-events:none}
+.dark::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:1s ease .05s both home}
+.dark:not(.live)::view-transition-old(root){animation-play-state:paused}
+.dark::view-transition-new(root){mix-blend-mode:normal;animation:none}
+@keyframes home{to{opacity:0}}
+</style>
+<script>
+  // Dark first, so that nothing flashes white on the way in or on the way back from a window.
+  if (navigator.gpu && !/[?&]plain/.test(location.search)) {
+    const root = document.documentElement
+    root.className = location.hash.length > 1 ? 'dark back' : 'dark'
+    // The same sum as size() in src/hub/view.ts: how many metres of street fit on the screen from top to bottom.
+    const near = () => root.style.setProperty('--near', 2140 / Math.min(Math.max(21.4, 30.6 * innerHeight / innerWidth), Math.max(11, innerHeight / 30)) + 'vh')
+    near(); addEventListener('resize', near)
+    addEventListener('pagereveal', (e) => { window.__melts = !!e.viewTransition })
+  }
+</script>
+<noscript><style>html{overflow:auto}</style></noscript>
+</head>
+<body>
+<div class="still" aria-hidden="true"></div>
+<main>
+  <h1 class="title"><span class="lead">rasanai <span lang="ta">ரசனை</span></span> <span class="what"><span>delightful tamil experiences</span></span></h1>
+  <ol class="worlds">
+    <li><a href="/worlds/snow/" data-slug="snow"><span>first footprints</span></a></li>
+    <li><a href="/worlds/sunpatch/" data-slug="sunpatch"><span>lying in a patch of sun</span></a></li>
+    <li><a href="/worlds/static/" data-slug="static"><span>the fuzz on an old tv</span></a></li>
+    <li><a href="/worlds/velvet/" data-slug="velvet"><span>drawing on a velvet sofa</span></a></li>
+    <li><a href="/worlds/match/" data-slug="match"><span>one match in a dark room</span></a></li>
+    <li><a href="/worlds/stair/" data-slug="stair"><span>the stair that isn't there</span></a></li>
+    <li><a href="/worlds/fan/" data-slug="fan"><span>talking into the fan</span></a></li>
+    <li><a href="/worlds/shoulder/" data-slug="shoulder"><span>someone asleep on your shoulder</span></a></li>
+    <li><a href="/worlds/train/" data-slug="train"><span>waving at a train</span></a></li>
+    <li><a href="/worlds/powercut/" data-slug="powercut"><span>the power going out</span></a></li>
+    <li><a href="/worlds/tadka/" data-slug="tadka"><span>mustard seeds in hot oil</span></a></li>
+    <li><a href="/worlds/party/" data-slug="party"><span>the bathroom at a party</span></a></li>
+    <li><a href="/worlds/sneeze/" data-slug="sneeze"><span>a sneeze that won't come</span></a></li>
+    <li><a href="/worlds/backseat/" data-slug="backseat"><span>the back seat, driving home at night</span></a></li>
+    <li><a href="/worlds/glue/" data-slug="glue"><span>peeling dried glue off your palm</span></a></li>
+    <li><a href="/worlds/cement/" data-slug="cement"><span>writing in wet cement</span></a></li>
+    <li><a href="/worlds/rice/" data-slug="rice"><span>putting your whole hand in a sack of rice</span></a></li>
+    <li><a href="/worlds/penpad/" data-slug="penpad"><span>trying pens at the stationery shop</span></a></li>
+    <li><a href="/worlds/lift/" data-slug="lift"><span>a lift full of strangers</span></a></li>
+    <li><a href="/worlds/awning/" data-slug="awning"><span>waiting out the rain</span></a></li>
+    <li><a href="/worlds/kolam/" data-slug="kolam"><span>drawing a kolam at dawn</span></a></li>
+    <li><a href="/worlds/chai/" data-slug="chai"><span>pulling chai</span></a></li>
+  </ol>
+  <p class="credits"><a href="/credits/">credits</a></p>
+  <div class="floors" aria-hidden="true"></div>
+</main>
+<script type="module" src="/src/hub/main.ts"></script>
+</body>
+</html>
