@@ -1,0 +1,25 @@
+node_modules
+dist
+.ref
+.shots
+.data
+.DS_Store
+.wrangler
+.vercel
+.env
+.env.local
+
+# The library here is bigger than what the worlds use. Only what they use is kept, so a new one needs `git add -f`.
+public/lib/models/*
+public/lib/surfaces/*
+public/lib/hdri/*
+
+# Notes from making it
+docs/handoff
+docs/notes
+docs/RESUME.md
+docs/WORKING.md
+docs/PAUSED.md
+docs/BAR.md
+docs/CONTRACTS.md
+__pycache__

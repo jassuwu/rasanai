@@ -1,0 +1,38 @@
+{
+  "name": "rasanai",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Delightful tamil experiences: twenty-two small feelings, each one a place you can go.",
+  "scripts": {
+    "dev": "concurrently -k -n site,rooms \"vite --clearScreen false\" \"bun --watch src/server/index.ts\"",
+    "build": "bun src/hub/bake.ts && vite build",
+    "start": "NODE_ENV=production bun src/server/index.ts",
+    "rooms:deploy": "bunx wrangler@4.177.0 deploy",
+    "check": "tsc --noEmit",
+    "test": "bun test src/server",
+    "shot": "bun tools/shot.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/karla": "^5.3.1",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "three": "0.188.0",
+    "three-mesh-bvh": "0.10.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/bun": "^1.5.0",
+    "@types/three": "^0.188.0",
+    "@webgpu/types": "^0.1.74",
+    "concurrently": "^10.1.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}
