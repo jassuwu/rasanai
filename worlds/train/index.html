@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.svg">
+<title>waving at a train</title>
+<style>
+/* The evening stays as bright as it is. Only the corner with the words in it is shaded. */
+.title::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 78% 105% at 0% 100%, rgb(24 12 3 / .74), rgb(24 12 3 / .5) 42%, transparent 74%); opacity: 0; transition: opacity 1.4s ease; }
+.title.shown:not(.begun)::before { opacity: 1; }
+@media (max-width: 640px) { .title::before { background: linear-gradient(to top, rgb(24 12 3 / .78), rgb(24 12 3 / .5) 38%, transparent 66%); } }
+/* What it says is said over pale grass. A breath of shade under the words, no box. */
+.title .say { font-size: 21px; font-weight: 520; width: min(92vw, 44ch); }
+.title .say.up { opacity: 1; }
+.title .say::before { content: ''; position: absolute; z-index: -1; inset: -52px -130px -56px; background: radial-gradient(closest-side, rgb(24 12 3 / .62), rgb(24 12 3 / .46) 50%, rgb(24 12 3 / .2) 76%, transparent); }
+@media (max-width: 640px) { .title .say { font-size: 19px; } .title .say::before { inset: -38px -24px -44px; } }
+</style>
+</head>
+<body><script type="module" src="./main.ts"></script></body>
+</html>
