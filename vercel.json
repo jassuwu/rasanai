@@ -15,6 +15,7 @@
       ]
     },
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(lib|hub|worlds)/(.*)\\.(glb|hdr|webp|jpg|png|mp3|m4a|ogg|mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=2592000" }] }
+    { "source": "/(hub|lib/models|lib/surfaces|lib/hdri|lib/audio)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=2592000" }] },
+    { "source": "/worlds/([^/]+)/(poster\\.jpg|loop\\.mp4)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=2592000" }] }
   ]
 }
