@@ -1,0 +1,9 @@
+// Written by pulli-search.ts: for each grid, which neighbours the strands cross between.
+export const TABLE: Record<string, ['mirror' | 'turning', string][]> = {
+  '1 to 7 to 1': [['mirror', '110111'], ['mirror', '101111'], ['mirror', '111001'], ['mirror', '111011'], ['mirror', '111101'], ['mirror', '101101'], ['mirror', '110011'], ['mirror', '101011'], ['turning', '111110001'], ['turning', '111011001']],
+  '5 by 5': [['mirror', '110011'], ['mirror', '110111'], ['mirror', '111011'], ['mirror', '111001'], ['mirror', '101111'], ['mirror', '100111'], ['turning', '1111110101'], ['turning', '1111011101']],
+  '4, idukku 3': [['mirror', '110111'], ['mirror', '101111'], ['mirror', '111010'], ['mirror', '111110'], ['mirror', '111011'], ['mirror', '101011'], ['mirror', '110110'], ['mirror', '101110'], ['turning', '111101100'], ['turning', '111011100']],
+  '1 to 9 to 1': [['mirror', '1101110111'], ['mirror', '1011110111'], ['mirror', '1111100011'], ['mirror', '1101110011'], ['mirror', '1011110011'], ['mirror', '1110100111'], ['mirror', '1111110011'], ['mirror', '1111101011'], ['mirror', '1101111011'], ['mirror', '1011111011'], ['turning', '1010111110111101'], ['turning', '1101011111011011']],
+  '7 by 7': [['mirror', '111100110111'], ['mirror', '110110110111'], ['mirror', '110110110111'], ['mirror', '110111110011'], ['mirror', '110111110011'], ['mirror', '110101111011'], ['mirror', '111101110011'], ['mirror', '110111110011'], ['mirror', '110110110111'], ['mirror', '110101111011'], ['turning', '100101101111110111111'], ['turning', '011111011010011111111']],
+  '5, idukku 4': [['mirror', '1101111011'], ['mirror', '1011111011'], ['mirror', '1111011010'], ['mirror', '1111001011'], ['mirror', '1101101011'], ['mirror', '1011101011'], ['mirror', '1111111010'], ['mirror', '1111011110'], ['mirror', '1111101011'], ['mirror', '1111001111'], ['turning', '1111011010101111'], ['turning', '1011111110111100']],
+}
